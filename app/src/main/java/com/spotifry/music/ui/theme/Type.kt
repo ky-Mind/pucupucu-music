@@ -10,15 +10,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.spotifry.music.R
 
-/** Albert Sans (variable). Bold for titles and section names, regular for reading. */
+/** Every text in the app uses Pucupucu's pixel font (Pixelify Sans): bold for titles, regular for reading. */
 @OptIn(ExperimentalTextApi::class)
 val Albert = FontFamily(
     listOf(400, 500, 600, 700, 800, 900).map { w ->
-        Font(R.font.albertsans, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
+        Font(R.font.pixelify, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w.coerceIn(400, 700))))
     }
 )
 
-val Pixel = FontFamily(Font(R.font.pixelify, FontWeight.Bold))
+val Pixel = Albert
 
 private fun bold(size: Int, line: Int) =
     TextStyle(fontFamily = Pixel, fontWeight = FontWeight.Bold, fontSize = size.sp, lineHeight = line.sp, letterSpacing = 0.sp)
@@ -28,7 +28,7 @@ private fun text(size: Int, line: Int, w: FontWeight = FontWeight.Normal) =
 val MusicTypography = Typography(
     displayLarge = bold(57, 60), displayMedium = bold(44, 48), displaySmall = bold(34, 40),
     headlineLarge = bold(30, 34), headlineMedium = bold(28, 32), headlineSmall = bold(21, 26),
-    titleLarge = text(20, 26), titleMedium = bold(17, 22), titleSmall = bold(15, 20),
+    titleLarge = bold(20, 26), titleMedium = bold(17, 22), titleSmall = bold(15, 20),
     bodyLarge = text(16, 22), bodyMedium = text(14, 20), bodySmall = text(13, 18),
     labelLarge = bold(15, 20), labelMedium = text(12, 16, FontWeight.Medium), labelSmall = text(11, 16, FontWeight.Medium),
 )

@@ -17,6 +17,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.composed
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color as C
@@ -60,19 +68,28 @@ private enum class Waktu(val top: C, val bottom: C, val cloud: C) {
 private val Leaf = androidx.compose.ui.graphics.Color(0xFF5C8A45)
 private val LeafDark = androidx.compose.ui.graphics.Color(0xFF3D6436)
 
-/** Pucupucu's band at the top of a page: a dusk sky, two pixel clouds, and the pixel fence of leaves on an ink line at the bottom. */
-fun Modifier.pixelBand(): Modifier = drawBehind {
-    val p = 4.dp.toPx()
-    val w = Waktu.now()
-    val Cloud = w.cloud
-    drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(w.top, w.bottom)))
-    fun cloud(x: Float, y: Float, w: Int) {
-        drawRect(Cloud, Offset(x, y), Size(w * p, 2 * p)); drawRect(Cloud, Offset(x + 2 * p, y - 2 * p), Size((w - 4) * p, 2 * p))
+/** Pucupucu's band at the top of a page: a sky that follows the time, pixel clouds, and the pixel fence of leaves on an ink line.
+ *  It always spans the whole screen width and reaches up under the status bar, whatever padding the screen gives the header. */
+fun Modifier.pixelBand(): Modifier = composed {
+    var left by remember { mutableFloatStateOf(0f) }
+    var top by remember { mutableFloatStateOf(0f) }
+    var rootW by remember { mutableFloatStateOf(0f) }
+    onGloballyPositioned { c ->
+        val pos = c.positionInRoot(); left = pos.x; top = pos.y.coerceAtLeast(0f)
+        rootW = c.findRootCoordinates().size.width.toFloat()
+    }.drawBehind {
+        val p = 4.dp.toPx()
+        val w = Waktu.now()
+        val x0 = -left; val y0 = -top; val full = if (rootW > 0f) rootW else size.width
+        val b = size.height
+        drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(w.top, w.bottom), startY = y0, endY = b), Offset(x0, y0), Size(full, b - y0))
+        fun cloud(x: Float, y: Float, n: Int) {
+            drawRect(w.cloud, Offset(x0 + x, y), Size(n * p, 2 * p)); drawRect(w.cloud, Offset(x0 + x + 2 * p, y - 2 * p), Size((n - 4) * p, 2 * p))
+        }
+        cloud(full * .66f, 6 * p, 14); cloud(full * .82f, b * .58f, 7)
+        drawRect(LeafDark, Offset(x0, b - 2.5f * p), Size(full, 1.5f * p))
+        var x = x0
+        while (x < x0 + full) { drawRect(Leaf, Offset(x, b - 3f * p), Size(p, p)); x += 6 * p }
+        drawRect(androidx.compose.ui.graphics.Color(0xFF1E2023), Offset(x0, b - p), Size(full, p * .5f))
     }
-    cloud(size.width * .68f, 6 * p, 14); cloud(-2 * p, size.height * .42f, 7); cloud(size.width * .45f, size.height * .62f, 6)
-    val b = size.height
-    drawRect(LeafDark, Offset(0f, b - 2.5f * p), Size(size.width, 1.5f * p))
-    var x = 0f
-    while (x < size.width) { drawRect(Leaf, Offset(x, b - 3f * p), Size(p, p)); x += 6 * p }
-    drawRect(androidx.compose.ui.graphics.Color(0xFF1E2023), Offset(0f, b - p), Size(size.width, p * .5f))
 }
