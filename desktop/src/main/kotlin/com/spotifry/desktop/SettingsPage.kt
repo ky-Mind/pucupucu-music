@@ -86,7 +86,7 @@ fun SettingsPage(services: Services, flow: BackupFlow, onEqualizer: () -> Unit =
         SettingsGroup.Look -> "${when (theme) { ThemeMode.PHONE -> "System"; ThemeMode.LIGHT -> "Light"; ThemeMode.DARK -> "Dark" }}, ${AccentChoice.of(accent).label} accent"
         SettingsGroup.Music -> if (hide) "Hiding clips and voice notes" else "Showing all audio"
         SettingsGroup.Lyrics -> "${com.spotifry.music.data.Lyrics.SOURCES.count { it !in lyricsOff }} of ${com.spotifry.music.data.Lyrics.SOURCES.size} sources on"
-        SettingsGroup.Storage -> use?.let { "${sizeText(it.total)} used by Spotifry" } ?: "Counting…"
+        SettingsGroup.Storage -> use?.let { "${sizeText(it.total)} used by Pucupucu Music" } ?: "Counting…"
         SettingsGroup.History -> "Searches and listening history"
         SettingsGroup.About -> "Version $desktopVersion · " + checkedText(checked).replaceFirstChar { it.lowercase() }
         SettingsGroup.Changes -> "What's new in each version"

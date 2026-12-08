@@ -160,7 +160,7 @@ internal fun SoundGroup(services: Services, onEqualizer: () -> Unit) {
     }
     Section("Window") {
         Toggle("Keep playing in the tray", "Closing the window hides it and the music goes on. Use Quit below to stop. Not every desktop shows the tray icon's menu.", keep, lib::setKeepInTray)
-        Item("Quit Spotifry", "Stops the music and closes the app.", danger = true, onClick = { services.quit() })
+        Item("Quit Pucupucu Music", "Stops the music and closes the app.", danger = true, onClick = { services.quit() })
     }
 }
 
@@ -284,7 +284,7 @@ internal fun StorageGroup(services: Services, flow: BackupFlow, use: StorageUse?
 
     Column(Modifier.padding(start = 4.dp, top = 14.dp)) {
         Text(use?.let { sizeText(it.total) } ?: "…", fontFamily = Heading, fontSize = 40.sp, letterSpacing = (-1).sp, color = Palette.ink)
-        Text("used by Spotifry", color = Palette.ink2, fontSize = 14.sp)
+        Text("used by Pucupucu Music", color = Palette.ink2, fontSize = 14.sp)
         Row(Modifier.padding(top = 14.dp).fillMaxWidth().height(12.dp).clip(RoundedCornerShape(6.dp)).background(Palette.ink.copy(alpha = 0.08f)), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             if (use != null) listOf(use.songs, use.replay, use.covers, use.database).forEachIndexed { i, bytes ->
                 if (bytes > 0) Box(Modifier.weight(bytes.toFloat()).fillMaxHeight().background(colours[i]))
@@ -350,7 +350,7 @@ private fun UpdateRow(services: Services) {
     val working by updates.progress.collectAsState()
     val next = available
     val step = working?.step
-    Item("Spotifry", "Version $desktopVersion · " + when { working != null -> working!!.text; checking -> "Checking…"; next != null -> "${next.version} is out"; else -> checkedText(checked) }) {
+    Item("Pucupucu Music", "Version $desktopVersion · " + when { working != null -> working!!.text; checking -> "Checking…"; next != null -> "${next.version} is out"; else -> checkedText(checked) }) {
         @Composable fun action(label: String, run: () -> Unit) = Text(label, color = Palette.accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
             modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable { run() }.padding(horizontal = 6.dp, vertical = 4.dp))
         when {

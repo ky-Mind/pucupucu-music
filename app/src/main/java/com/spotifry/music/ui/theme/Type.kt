@@ -18,8 +18,10 @@ val Albert = FontFamily(
     }
 )
 
+val Pixel = FontFamily(Font(R.font.pixelify, FontWeight.Bold))
+
 private fun bold(size: Int, line: Int) =
-    TextStyle(fontFamily = Albert, fontWeight = FontWeight.Bold, fontSize = size.sp, lineHeight = line.sp, letterSpacing = (-0.02f * size).sp)
+    TextStyle(fontFamily = Pixel, fontWeight = FontWeight.Bold, fontSize = size.sp, lineHeight = line.sp, letterSpacing = 0.sp)
 private fun text(size: Int, line: Int, w: FontWeight = FontWeight.Normal) =
     TextStyle(fontFamily = Albert, fontWeight = w, fontSize = size.sp, lineHeight = line.sp)
 

@@ -31,7 +31,7 @@ class ErrorLogGroupTest {
         compose.setContent { MusicTheme { ErrorLogGroup(log) } }
         compose.onNodeWithText("Copy error log").performClick()
         val copied = context.getSystemService(ClipboardManager::class.java).primaryClip!!.getItemAt(0).text.toString()
-        assertTrue(copied.startsWith("Spotifry ${BuildConfig.VERSION_NAME} · NewPipe Extractor "))
+        assertTrue(copied.startsWith("Pucupucu Music ${BuildConfig.VERSION_NAME} · NewPipe Extractor "))
         assertTrue(copied.endsWith("player: song=abc ERROR_CODE_IO_BAD_HTTP_STATUS\n"))
     }
 

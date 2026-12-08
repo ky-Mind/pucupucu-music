@@ -14,7 +14,7 @@ import java.nio.file.Path
 import java.nio.file.StandardOpenOption
 
 /** mpv is not installed (or won't start): the app can't play anything and says so at the start. */
-class MpvMissing(cause: Throwable) : Exception("Spotifry plays music through mpv, and mpv isn't installed.", cause)
+class MpvMissing(cause: Throwable) : Exception("Pucupucu Music plays music through mpv, and mpv isn't installed.", cause)
 
 /**
  * One mpv process with no window, driven over its JSON socket. [onEvent] gets every event mpv sends (property changes
@@ -74,7 +74,7 @@ class Mpv(extraArgs: List<String> = emptyList(), binary: String = Platform.tool(
         // --no-config: a listener's own mpv.conf (keep-open=yes, say) must not change how the player behaves.
         // No --no-terminal: that would hide why mpv refused to start; its warnings and errors go to [log] instead.
         listOf(binary, "--no-config", "--idle=yes", "--keep-open=no", "--no-video", "--input-terminal=no", "--term-osd=no", "--msg-level=all=warn",
-            "--audio-display=no", "--ytdl=no", "--audio-client-name=Spotifry", "--input-ipc-server=$endpoint",
+            "--audio-display=no", "--ytdl=no", "--audio-client-name=Pucupucu Music", "--input-ipc-server=$endpoint",
             // the whole song is fetched ahead: a lossless file's server takes seconds per request, and a jump into a
             // part not yet fetched could need several (mpv has to search the file for the spot)
             "--cache=yes", "--demuxer-max-bytes=200MiB", "--demuxer-readahead-secs=3600") + extraArgs,

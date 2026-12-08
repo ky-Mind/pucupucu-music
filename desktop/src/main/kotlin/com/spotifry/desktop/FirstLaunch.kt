@@ -32,7 +32,7 @@ fun FirstLaunch(services: Services, flow: BackupFlow, onDone: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(horizontal = 120.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         if (step == 0) {
             androidx.compose.foundation.Image(androidx.compose.ui.graphics.vector.rememberVectorPainter(Logo.image), null, Modifier.size(84.dp))
-            Text("Welcome to\nSpotifry.", fontFamily = Heading, fontSize = 52.sp, lineHeight = 56.sp, letterSpacing = (-1).sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 26.dp))
+            Text("Welcome to\nPucupucu Music.", fontFamily = Heading, fontSize = 52.sp, lineHeight = 56.sp, letterSpacing = (-1).sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 26.dp))
             Text("Music from YouTube, with no ads and no skip limit.", color = Palette.ink2, fontSize = 17.sp, modifier = Modifier.padding(top = 18.dp))
             Box(Modifier.padding(top = 30.dp).width(420.dp).height(52.dp).clip(RoundedCornerShape(26.dp)).background(Palette.ink.copy(alpha = 0.06f)).border(1.dp, Palette.ink.copy(alpha = 0.14f), RoundedCornerShape(26.dp)), contentAlignment = Alignment.Center) {
                 if (name.isEmpty()) Text("What should we call you?", color = Palette.ink2, fontSize = 16.sp)
@@ -45,7 +45,7 @@ fun FirstLaunch(services: Services, flow: BackupFlow, onDone: () -> Unit) {
             Box(Modifier.padding(top = 26.dp)) { Pill("Continue", primary = true) { settings.setName(name); step = 1 } }
         } else {
             Text("Do you have a backup\nto bring back?", fontFamily = Heading, fontSize = 44.sp, lineHeight = 48.sp, letterSpacing = (-1).sp, textAlign = TextAlign.Center)
-            Text("A backup from Spotifry on your phone works here too: playlists, history, trims and settings come over.", color = Palette.ink2, fontSize = 17.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp).widthIn(max = 520.dp))
+            Text("A backup from Pucupucu Music on your phone works here too: playlists, history, trims and settings come over.", color = Palette.ink2, fontSize = 17.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp).widthIn(max = 520.dp))
             Row(Modifier.padding(top = 34.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
                 Choice("Restore a backup", "Pick the .zip file you saved from Settings, Save backup.", Icons.Download, primary = true, onClick = flow::choose)
                 Choice("Start fresh", "Search for a song and go. You can restore a backup later in Settings.", Icons.Play, primary = false, onClick = { step = 2 })

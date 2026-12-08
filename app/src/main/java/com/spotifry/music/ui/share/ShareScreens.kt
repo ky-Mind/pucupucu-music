@@ -107,7 +107,7 @@ fun ShareSongSheet(song: Song, onPicture: () -> Unit, onDismiss: () -> Unit) {
         }
         if (song.isLocal) Option(Icons.Link, "Send a link", "This song is a file on your phone, so there's no link", enabled = false) {}
         else {
-            Option(Icons.Link, "Send a link", "The song's name and its YouTube link. Anyone can open it, with or without Spotifry.") { sendText(context, ShareText.song(song)); onDismiss() }
+            Option(Icons.Link, "Send a link", "The song's name and its YouTube link. Anyone can open it, with or without Pucupucu Music.") { sendText(context, ShareText.song(song)); onDismiss() }
             Message(ShareText.song(song))
         }
         Option(Icons.Picture, "Make a picture", "Cover, name and one line of the lyrics, for a story or a chat.", Modifier.padding(top = 6.dp)) { onPicture(); onDismiss() }
@@ -122,7 +122,7 @@ fun SharePlaylistSheet(target: ShareTarget, onPicture: () -> Unit, onDismiss: ()
     ShareSheet(onDismiss) {
         Text("Share \"${target.title}\"", Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(target.subtitle, Modifier.padding(start = 24.dp, end = 24.dp, top = 2.dp, bottom = 4.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Option(Icons.List, "Send the song list", "Each song with its YouTube link. A friend with Spotifry can turn it back into this playlist.") { sendText(context, text); onDismiss() }
+        Option(Icons.List, "Send the song list", "Each song with its YouTube link. A friend with Pucupucu Music can turn it back into this playlist.") { sendText(context, text); onDismiss() }
         Message(text, maxLines = 8)
         Option(Icons.Picture, "Send a picture", "The covers and the name, for a story. Shows the playlist, doesn't carry the songs.", Modifier.padding(top = 6.dp)) { onPicture(); onDismiss() }
     }

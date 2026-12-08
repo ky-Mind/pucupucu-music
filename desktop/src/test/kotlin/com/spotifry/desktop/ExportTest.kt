@@ -31,7 +31,7 @@ class ExportTest {
     @Test fun withoutFfmpegItCopiesIntoTheSpotifryFolderOfMusic() {
         val dir = createTempDir("export")
         val out = exportToMusic(File(dir, "Music"), song(dir), "Song", "Queen", ffmpeg = null)!!
-        assertEquals(File(dir, "Music/Spotifry/Queen - Song.flac"), out)
+        assertEquals(File(dir, "Music/Pucupucu Music/Queen - Song.flac"), out)
         assertArrayEquals(song(dir).readBytes(), out.readBytes())
         assertEquals(listOf("Queen - Song.flac"), out.parentFile.list()!!.toList()) // no .part left behind
         dir.deleteRecursively()
@@ -95,7 +95,7 @@ class ExportTest {
 
     @Test fun aFolderAlreadyCalledSpotifryIsUsedAsItIs() {
         val dir = createTempDir().also { it.deleteOnExit() }
-        val out = exportToMusic(File(dir, "Spotifry"), song(dir), "Song", "Queen", ffmpeg = null)!!
-        assertEquals(File(dir, "Spotifry"), out.parentFile)
+        val out = exportToMusic(File(dir, "Pucupucu Music"), song(dir), "Song", "Queen", ffmpeg = null)!!
+        assertEquals(File(dir, "Pucupucu Music"), out.parentFile)
     }
 }

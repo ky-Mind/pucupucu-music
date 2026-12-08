@@ -52,7 +52,7 @@ class AppContainer(private val context: Context) {
         com.spotifry.music.data.source.MonochromeSource(client, log = { android.util.Log.i("lossless", it) })::find, { settings.monochrome.value },
     )
     val source: MusicSource = choosing
-    private val apiUserAgent = "Spotifry/${BuildConfig.VERSION_NAME} (https://github.com/Alnyz/spotifry)"
+    private val apiUserAgent = "Pucupucu Music/${BuildConfig.VERSION_NAME} (https://github.com/ky-Mind/pucupucu-music)"
     val musicBrainz = com.spotifry.music.data.spotifried.MusicBrainz(client, userAgent = apiUserAgent)
     val resolver = StreamResolver(source)
     /** Swaps a song's stored copy for a better one found after it started, between plays and not on mobile data. */

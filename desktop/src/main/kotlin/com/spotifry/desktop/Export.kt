@@ -27,7 +27,7 @@ internal fun pictureBlock(image: ByteArray): String? {
 }
 
 /** A folder already called Spotifry is used as it is, so choosing D:\Docs\Spotifry in Settings does not make D:\Docs\Spotifry\Spotifry. */
-private fun exportDir(music: File) = if (music.name == "Spotifry") music else File(music, "Spotifry")
+private fun exportDir(music: File) = if (music.name == "Pucupucu Music") music else File(music, "Pucupucu Music")
 
 /** The copy of a saved song already in the Music folder, or null when it was never copied (or the copy was deleted). A copy is .opus or keeps the saved file's type. */
 fun copiedFile(music: File, saved: File, title: String, artist: String): File? =

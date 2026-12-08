@@ -39,7 +39,7 @@ class ErrorLog(
      * Android version or operating system.
      */
     fun report(app: String, newPipe: String, system: String): String =
-        "Spotifry $app · NewPipe Extractor $newPipe · $system\n\n" + text().ifEmpty { "Nothing logged yet.\n" }
+        "Pucupucu Music $app · NewPipe Extractor $newPipe · $system\n\n" + text().ifEmpty { "Nothing logged yet.\n" }
 
     private companion object {
         val STAMP: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")

@@ -139,7 +139,7 @@ internal fun drawWatermark(c: Canvas, font: Typeface?, em: Float, side: Float, t
         val x = side + i * .34f * wmEm
         c.drawRoundRect(x, mid + .45f * wmEm - .9f * wmEm * k, x + .2f * wmEm, mid + .45f * wmEm, .1f * wmEm, .1f * wmEm, bars)
     }
-    c.drawText("Spotifry", side + 3 * .2f * wmEm + 2 * .14f * wmEm + .4f * wmEm, top - fm.ascent, wm)
+    c.drawText("Pucupucu Music", side + 3 * .2f * wmEm + 2 * .14f * wmEm + .4f * wmEm, top - fm.ascent, wm)
     return top + fm.descent - fm.ascent
 }
 

@@ -436,7 +436,7 @@ class BackupTest {
 
     @Test fun anEntryOverTheLimitIsRefusedThoughItIsValid() {
         val pad = "x".repeat(MAX_JSON_BYTES)
-        assertTrue(refused(zipOf("backup.json", """{"format":1,"pad":"$pad"}""")).contains("isn't a Spotifry backup"))
+        assertTrue(refused(zipOf("backup.json", """{"format":1,"pad":"$pad"}""")).contains("isn't a Pucupucu Music backup"))
         assertEquals(1, readBackup(ByteArrayInputStream(zipOf("backup.json", """{"format":1,"pad":"x","songs":[{"id":"a"}]}"""))).songs.size)
     }
 
@@ -446,7 +446,7 @@ class BackupTest {
     private fun refused(bytes: ByteArray) = assertThrows(BackupError::class.java) { readBackup(ByteArrayInputStream(bytes)) }.message!!
 
     @Test fun aNewerFormatIsRefused() {
-        assertTrue(refused(zipOf("backup.json", """{"format":${BACKUP_FORMAT + 1}}""")).contains("newer Spotifry"))
+        assertTrue(refused(zipOf("backup.json", """{"format":${BACKUP_FORMAT + 1}}""")).contains("newer Pucupucu Music"))
     }
 
     @Test fun wrongOrDamagedFilesAreRefused() {

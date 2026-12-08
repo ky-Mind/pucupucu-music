@@ -61,7 +61,7 @@ class ArtistLogosTest {
         val base = server.url("/").toString().trimEnd('/')
         // a closed port: the connection fails, as on networks that can't reach MusicBrainz
         val mb = if (mbDown) "http://127.0.0.1:1" else base
-        return ArtistLogos(OkHttpClient(), dir, "Spotifry/1 (test)", { key }, mb, base, { t }, pause = {}, wikidataBase = base)
+        return ArtistLogos(OkHttpClient(), dir, "Pucupucu Music/1 (test)", { key }, mb, base, { t }, pause = {}, wikidataBase = base)
     }
 
     @Test fun picksHdLogoWithMostLikes() = runBlocking {

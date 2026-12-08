@@ -52,7 +52,7 @@ class MprisTest {
         assumeTrue("no gdbus", has("gdbus"))
         fun get(iface: String, prop: String) = run("gdbus", "call", "--session", "--dest", name, "--object-path", "/org/mpris/MediaPlayer2", "--method", "org.freedesktop.DBus.Properties.Get", iface, prop)
         assertEquals("('Playing',)", get("org.mpris.MediaPlayer2.Player", "PlaybackStatus"))
-        assertEquals("('Spotifry',)", get("org.mpris.MediaPlayer2", "Identity"))
+        assertEquals("('Pucupucu Music',)", get("org.mpris.MediaPlayer2", "Identity"))
         assertTrue(get("org.mpris.MediaPlayer2.Player", "Position").contains("84000000"))
         val meta = get("org.mpris.MediaPlayer2.Player", "Metadata")
         assertTrue(meta, "'Hujan Pagi'" in meta && "'Kala Biru'" in meta && "int64 211000000" in meta && "objectpath '/org/spotifry/track/a_b'" in meta && "https://x/y.jpg" in meta)
@@ -63,7 +63,7 @@ class MprisTest {
         assumeTrue("no qdbus6", has("qdbus6"))
         fun get(iface: String, prop: String) = run("qdbus6", name, "/org/mpris/MediaPlayer2", "org.freedesktop.DBus.Properties.Get", iface, prop)
         assertEquals("Playing", get("org.mpris.MediaPlayer2.Player", "PlaybackStatus"))
-        assertEquals("Spotifry", get("org.mpris.MediaPlayer2", "Identity"))
+        assertEquals("Pucupucu Music", get("org.mpris.MediaPlayer2", "Identity"))
         run("qdbus6", name, "/org/mpris/MediaPlayer2", "org.mpris.MediaPlayer2.Player.PlayPause")
         assertEquals(listOf("toggle"), fake.calls)
     }

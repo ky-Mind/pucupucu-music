@@ -137,7 +137,7 @@ fun isJpeg(b: ByteString) = b.size > 3 && b[0] == 0xFF.toByte() && b[1] == 0xD8.
 fun decodeBackup(text: String, files: Map<String, ByteString> = emptyMap()): BackupFile {
     val o = JSONObject(text)
     if (!o.has("format")) throw BackupError(NOT_A_BACKUP)
-    if (o.getInt("format") > BACKUP_FORMAT) throw BackupError("This backup was made by a newer Spotifry. Update the app, then try again.")
+    if (o.getInt("format") > BACKUP_FORMAT) throw BackupError("This backup was made by a newer Pucupucu Music. Update the app, then try again.")
     val settings = o.optJSONObject("settings")
     val trims = o.optJSONObject("trims")
     return BackupFile(
@@ -168,7 +168,7 @@ fun decodeBackup(text: String, files: Map<String, ByteString> = emptyMap()): Bac
     )
 }
 
-private const val NOT_A_BACKUP = "This file is damaged or isn't a Spotifry backup. Nothing was changed."
+private const val NOT_A_BACKUP = "This file is damaged or isn't a Pucupucu Music backup. Nothing was changed."
 
 fun writeBackup(backup: BackupFile, out: OutputStream) = ZipOutputStream(out).use { zip ->
     zip.putNextEntry(ZipEntry(ENTRY))

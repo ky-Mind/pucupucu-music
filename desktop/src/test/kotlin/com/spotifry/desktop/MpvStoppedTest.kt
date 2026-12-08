@@ -6,9 +6,9 @@ import org.junit.Test
 
 class MpvStoppedTest {
     @Test fun aWindowsCrashSaysTheCodeTheCausesThePathAndMpvsWords() {
-        val text = mpvStopped("C:\\Program Files\\Spotifry\\app\\resources\\mpv.exe", 0xC000001D.toInt(), listOf("line 1", "line 2"), windows = true)
+        val text = mpvStopped("C:\\Program Files\\Pucupucu Music\\app\\resources\\mpv.exe", 0xC000001D.toInt(), listOf("line 1", "line 2"), windows = true)
         assertTrue(text, text.startsWith("mpv stopped at start (exit code -1073741795, 0xC000001D). This PC's processor can't run this mpv."))
-        assertTrue(text, "antivirus" in text && "C:\\Program Files\\Spotifry\\app\\resources\\mpv.exe" in text)
+        assertTrue(text, "antivirus" in text && "C:\\Program Files\\Pucupucu Music\\app\\resources\\mpv.exe" in text)
         assertTrue(text, text.endsWith("mpv said:\nline 1\nline 2"))
     }
 

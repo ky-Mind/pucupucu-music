@@ -19,7 +19,7 @@ object Logo {
         // rounded square, lighter at the top like the phone's background
         addPath(
             addPathNodes("M16,0 H56 A16,16 0 0 1 72,16 V56 A16,16 0 0 1 56,72 H16 A16,16 0 0 1 0,56 V16 A16,16 0 0 1 16,0 Z"),
-            fill = Brush.verticalGradient(listOf(Color(0xFFFF8A3D), Color(0xFFC2410C))),
+            fill = Brush.verticalGradient(listOf(Color(0xFF8DBF6A), Color(0xFF3D6436))),
         )
         // the bars, moved so their middle (61.5, 54) lands on the square's middle (36, 36)
         group(translationX = -25.5f, translationY = -18f) { addPath(addPathNodes(BARS), fill = SolidColor(Color.White)) }
@@ -27,7 +27,7 @@ object Logo {
 
     /** For the tray: a full square with no transparent corners, because Java's tray paints white behind transparent pixels. */
     val tray: ImageVector = ImageVector.Builder("logo-tray", 72.dp, 72.dp, 72f, 72f).apply {
-        addPath(addPathNodes("M0,0 H72 V72 H0 Z"), fill = Brush.verticalGradient(listOf(Color(0xFFFF8A3D), Color(0xFFC2410C))))
+        addPath(addPathNodes("M0,0 H72 V72 H0 Z"), fill = Brush.verticalGradient(listOf(Color(0xFF8DBF6A), Color(0xFF3D6436))))
         group(translationX = -25.5f, translationY = -18f) { addPath(addPathNodes(BARS), fill = SolidColor(Color.White)) }
     }.build()
 }

@@ -36,7 +36,7 @@ class ErrorLogTest {
 
     @Test fun reportStartsWithTheVersions() {
         val l = log()
-        assertEquals("Spotifry 1.3.0 · NewPipe Extractor v0.24 · Pixel 7, Android 15\n\nNothing logged yet.\n", l.report("1.3.0", "v0.24", "Pixel 7, Android 15"))
+        assertEquals("Pucupucu Music 1.3.0 · NewPipe Extractor v0.24 · Pixel 7, Android 15\n\nNothing logged yet.\n", l.report("1.3.0", "v0.24", "Pixel 7, Android 15"))
         l.add("player", "failed")
         assertTrue(l.report("1.3.0", "v0.24", "Pixel 7, Android 15").endsWith("player: failed\n"))
     }

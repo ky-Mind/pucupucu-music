@@ -235,7 +235,7 @@ class Settings(private val prefs: Prefs) {
     private val _accent = MutableStateFlow(prefs.getString(ACCENT, null) ?: "EMBER")
     /** Name of the accent choice: a ready colour, PHONE (from the wallpaper) or CUSTOM ([accentColor]). */
     val accent: StateFlow<String> = _accent
-    private val _accentColor = MutableStateFlow(prefs.getInt(ACCENT_COLOR, 0xFFFF8A3D.toInt()))
+    private val _accentColor = MutableStateFlow(prefs.getInt(ACCENT_COLOR, 0xFF8DBF6A.toInt()))
     /** The colour picked by hand (ARGB), used when [accent] is CUSTOM. */
     val accentColor: StateFlow<Int> = _accentColor
     fun setAccent(choice: String, color: Int) {

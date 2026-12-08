@@ -145,7 +145,7 @@ fun soundPathGroups(m: MpvSound, s: PathSettings, out: SoundOutput?, coming: Str
     val changing = buildList {
         s.soundSet?.let {
             add(PathRow(PathIcon.SoundSet, "Sound set", if (it == Settings.SPEAKER) "Speakers" else "Headphones",
-                note = "Headphones and speakers each keep their own equalizer. Spotifry switches by itself when you change the output."))
+                note = "Headphones and speakers each keep their own equalizer. Pucupucu Music switches by itself when you change the output."))
         }
         add(PathRow(PathIcon.Equalizer, "Equalizer", if (!s.eqOn) "Off" else s.eqName?.removePrefix(AUTOEQ_PREFIX) ?: "Your own mix", hot = s.eqOn))
         add(PathRow(PathIcon.Volume, "Same volume for every song", if (s.leveling) "On" else "Off", hot = s.leveling, note = "Quiet songs are raised and loud ones lowered so you never reach for the volume."))
@@ -159,7 +159,7 @@ fun soundPathGroups(m: MpvSound, s: PathSettings, out: SoundOutput?, coming: Str
     }
     // steps left alone are listed small, so the ones that change the sound stand out
     val idle = listOfNotNull("Fade · Off".takeIf { s.fadeSeconds == 0 }, "Speed · 1.0×".takeIf { s.speed == 1f && s.pitch == 0 }, "Whole song".takeIf { trim == null })
-    val spotifry = PathGroup("Spotifry", changing.any { it.hot }, changing, idle)
+    val spotifry = PathGroup("Pucupucu Music", changing.any { it.hot }, changing, idle)
     val changed = rateChanged(m, out)
     val runs = serverFormat(out?.spec)
     val sent = m.sent?.let { listOfNotNull(khz(it.rate), bitsText(it.format)).joinToString(" · ") } ?: DASH
@@ -167,7 +167,7 @@ fun soundPathGroups(m: MpvSound, s: PathSettings, out: SoundOutput?, coming: Str
         PathRow(PathIcon.Server, serverName(m.ao, out),
             "$sent → ${runs?.let { "${khz(it.first)} · ${it.second}" } ?: DASH}" + when (changed) { true -> "\nRate changed by the computer"; false -> "\nNo change"; null -> "" },
             hot = changed == true,
-            note = "Every app's sound is mixed here before it reaches your speakers. It only changes the sound when the rates differ; if it does, the computer did it, not Spotifry."),
+            note = "Every app's sound is mixed here before it reaches your speakers. It only changes the sound when the rates differ; if it does, the computer did it, not Pucupucu Music."),
     ))
     val output = PathGroup("Output", false, if (out == null) listOf(PathRow(PathIcon.Speakers, "Output", "Can't tell on this computer")) else listOf(
         PathRow(if (out.headphones) PathIcon.Headphones else PathIcon.Speakers, out.name, (if (out.headphones) "Headphones" else "Speakers") + if (out.bluetooth) " · Bluetooth" else ""),

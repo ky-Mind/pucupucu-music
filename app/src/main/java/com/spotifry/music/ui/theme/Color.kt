@@ -6,8 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 /** Ember orange, the flame under the pan: the one accent. Buttons, the selected tab, progress, the saved mark and the glow at the top of each screen. */
-val Ember = Color(0xFFFF8A3D)
-val EmberDeep = Color(0xFFC2410C)
+val Ember = Color(0xFF8DBF6A)
+val EmberDeep = Color(0xFF3D6436)
 /** The background of the Spotifried story, on either theme. */
 val StoryBlack = Color(0xFF0B0B0C)
 

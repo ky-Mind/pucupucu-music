@@ -38,7 +38,7 @@ class SoundPathTest {
 
     @Test fun theRowsShowOnlyWhatIsKnownAndOnlyWhatIsOn() {
         val g = soundPathGroups(opus, PathSettings(eqOn = true, eqName = "Bass boost", soundSet = Settings.SPEAKER), speakers)
-        assertEquals(listOf("Input", "Spotifry", "Sound server", "Output"), g.map { it.name })
+        assertEquals(listOf("Input", "Pucupucu Music", "Sound server", "Output"), g.map { it.name })
         assertEquals("48 kHz · Stereo · 160 kbps", g[0].rows[1].detail)
         assertEquals("FFmpeg, inside mpv\nGives out 32-bit float", g[0].rows[2].detail)
         assertEquals(listOf("Sound set", "Equalizer", "Same volume for every song"), g[1].rows.map { it.title })

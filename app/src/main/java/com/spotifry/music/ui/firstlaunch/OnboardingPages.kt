@@ -131,8 +131,8 @@ private val Paper = Color(0xFFE9E4D4)
 private val Vinyl = Color(0xFF0E0F12)
 private const val ART_W = 390f
 
-/** The welcome heading, "Spotifry." in [accent]; the splash writes the same words. */
-internal fun welcomeHeading(accent: Color) = buildAnnotatedString { append("Welcome to\n"); withStyle(SpanStyle(color = accent)) { append("Spotifry.") } }
+/** The welcome heading, "Pucupucu Music." in [accent]; the splash writes the same words. */
+internal fun welcomeHeading(accent: Color) = buildAnnotatedString { append("Welcome to\n"); withStyle(SpanStyle(color = accent)) { append("Pucupucu Music.") } }
 internal const val WELCOME_QUESTION = "Do you have a backup to bring back?"
 
 /** Welcome: restore a backup, or start fresh. [starters] only lend their photos to the collage. */

@@ -331,7 +331,7 @@ internal fun Watermark(modifier: Modifier = Modifier, text: Color = Color.White,
             }
         }
         Spacer(Modifier.width((.4f * em).dp))
-        Text("Spotifry", color = text.copy(alpha = text.alpha * .88f), fontSize = em.sp, fontFamily = Albert, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, letterSpacing = (-.01f * em).sp)
+        Text("Pucupucu Music", color = text.copy(alpha = text.alpha * .88f), fontSize = em.sp, fontFamily = Albert, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, letterSpacing = (-.01f * em).sp)
     }
 }
 

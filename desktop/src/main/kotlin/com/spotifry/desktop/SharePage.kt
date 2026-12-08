@@ -190,8 +190,8 @@ private fun copyPicture(png: ByteArray) {
 
 /** "<title>.png" under Pictures/Spotifry, with " (2)" and up when the name is taken. */
 private fun pictureFile(title: String): File {
-    val dir = File(picturesDir(), "Spotifry").apply { mkdirs() }
-    val base = title.replace(Regex("[/\\\\:*?\"<>|]"), " ").trim().ifEmpty { "Spotifry" }.take(80)
+    val dir = File(picturesDir(), "Pucupucu Music").apply { mkdirs() }
+    val base = title.replace(Regex("[/\\\\:*?\"<>|]"), " ").trim().ifEmpty { "Pucupucu Music" }.take(80)
     return generateSequence(1) { it + 1 }.map { n -> File(dir, if (n == 1) "$base.png" else "$base ($n).png") }.first { !it.exists() }
 }
 
@@ -217,8 +217,8 @@ fun ShareDialog(services: Services, onPicture: (ShareTarget) -> Unit) {
                     else -> {
                         Option(
                             Icons.Queue, if (copied) "Copied" else if (t.playlist) "Copy the song list" else "Copy link",
-                            if (t.playlist) "Each song with its YouTube link. A friend with Spotifry can turn it back into this playlist."
-                            else "The song's name and its YouTube link. Anyone can open it, with or without Spotifry.",
+                            if (t.playlist) "Each song with its YouTube link. A friend with Pucupucu Music can turn it back into this playlist."
+                            else "The song's name and its YouTube link. Anyone can open it, with or without Pucupucu Music.",
                         ) { clipboard.setText(androidx.compose.ui.text.AnnotatedString(text)); copied = true }
                         Text(
                             text, maxLines = if (t.playlist) 6 else 3, overflow = TextOverflow.Ellipsis, color = Palette.ink2, fontSize = 13.sp,

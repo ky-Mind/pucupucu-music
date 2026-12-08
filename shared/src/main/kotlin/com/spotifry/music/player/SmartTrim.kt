@@ -74,7 +74,7 @@ class SmartTrims(private val prefs: Prefs, private val client: OkHttpClient) {
             val url = "https://sponsor.ajay.app/api/skipSegments/${hash.take(4)}".toHttpUrl().newBuilder()
                 .addQueryParameter("categories", "[\"$CATEGORY\"]").build()
             val segments = runCatching {
-                client.newCall(Request.Builder().url(url).header("User-Agent", "Spotifry (personal music player)").build()).execute().use {
+                client.newCall(Request.Builder().url(url).header("User-Agent", "Pucupucu Music (personal music player)").build()).execute().use {
                     when {
                         it.code == 404 -> emptyList() // nothing marked for any video with this hash start
                         it.isSuccessful -> parseSegments(it.body!!.string(), song.id)

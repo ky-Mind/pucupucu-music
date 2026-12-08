@@ -23,9 +23,9 @@ data class DesktopRelease(val version: String, val page: String, val file: Strin
  */
 fun newestDesktopRelease(json: String, windows: Boolean = Platform.isWindows, mac: Boolean = Platform.isMac): DesktopRelease? {
     val file = when {
-        windows -> Regex("^Spotifry-(.+)-windows-x64\\.msi$")
-        mac -> Regex("^Spotifry-(.+)-macos-arm64\\.dmg$")
-        else -> Regex("^Spotifry-(.+)-x86_64\\.AppImage$")
+        windows -> Regex("^PucupucuMusic-(.+)-windows-x64\\.msi$")
+        mac -> Regex("^PucupucuMusic-(.+)-macos-arm64\\.dmg$")
+        else -> Regex("^PucupucuMusic-(.+)-x86_64\\.AppImage$")
     }
     val list = JSONArray(json)
     return (0 until list.length()).map(list::getJSONObject).filter { !it.optBoolean("draft") && !it.optBoolean("prerelease") }.mapNotNull { r ->
@@ -84,7 +84,7 @@ class Updates(private val client: OkHttpClient, private val prefs: Prefs, privat
         progress.value = UpdateProgress("Downloading…", UpdateStep.Working)
         scope.launch {
             val ok = runCatching {
-                val target = if (Platform.isWindows) File(System.getProperty("java.io.tmpdir"), "Spotifry-${release.version}-windows-x64.msi") else File(appImage!!.parentFile, appImage.name + ".new")
+                val target = if (Platform.isWindows) File(System.getProperty("java.io.tmpdir"), "PucupucuMusic-${release.version}-windows-x64.msi") else File(appImage!!.parentFile, appImage.name + ".new")
                 download(release, target)
                 if (Platform.isWindows) after = listOf("msiexec", "/i", target.path, "/passive")
                 else { swapIn(target, appImage!!); after = listOf("sh", "-c", "sleep 1; exec \"\$0\"", appImage.path) }
@@ -130,10 +130,10 @@ class Updates(private val client: OkHttpClient, private val prefs: Prefs, privat
 }
 
 /** GitHub's list of this project's releases, newest first. */
-internal const val RELEASES_URL = "https://api.github.com/repos/Alnyz/spotifry/releases?per_page=30"
+internal const val RELEASES_URL = "https://api.github.com/repos/ky-Mind/pucupucu-music/releases?per_page=30"
 
 /** Only files from this project's own releases are downloaded. */
-internal const val ASSETS = "https://github.com/Alnyz/spotifry/releases/download/"
+internal const val ASSETS = "https://github.com/ky-Mind/pucupucu-music/releases/download/"
 
 enum class UpdateStep { Working, Done, Failed }
 data class UpdateProgress(val text: String, val step: UpdateStep)

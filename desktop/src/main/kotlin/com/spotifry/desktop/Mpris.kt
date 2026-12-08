@@ -75,7 +75,7 @@ interface MprisPlayer : DBusInterface {
 
 /**
  * Lets the desktop control the player: the keyboard's media keys, KDE and GNOME's media widgets and `playerctl`
- * talk to it as "Spotifry" over D-Bus (the MPRIS standard). Does nothing when there is no session bus.
+ * talk to it as "Pucupucu Music" over D-Bus (the MPRIS standard). Does nothing when there is no session bus.
  */
 class Mpris private constructor(
     private val player: MusicPlayer, private val conn: DBusConnection, private val busName: String, private val setVolume: (Int) -> Unit, private val raise: () -> Unit, private val quit: () -> Unit,
@@ -91,7 +91,7 @@ class Mpris private constructor(
     override fun canQuit() = true
     override fun canRaise() = true
     override fun hasTrackList() = false
-    override fun identity() = "Spotifry"
+    override fun identity() = "Pucupucu Music"
     override fun desktopEntry() = "spotifry"
     override fun supportedUriSchemes() = arrayOf<String>()
     override fun supportedMimeTypes() = arrayOf<String>()

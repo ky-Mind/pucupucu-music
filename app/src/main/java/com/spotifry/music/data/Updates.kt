@@ -135,7 +135,7 @@ class Updates(
     }
 
     private fun fetchLog(): List<LogEntry> {
-        val req = Request.Builder().url("$RELEASES?per_page=100").header("Accept", "application/vnd.github+json").header("User-Agent", "Spotifry/$currentVersion").build()
+        val req = Request.Builder().url("$RELEASES?per_page=100").header("Accept", "application/vnd.github+json").header("User-Agent", "Pucupucu Music/$currentVersion").build()
         return client.newCall(req).execute().use { r ->
             check(r.isSuccessful) { "GitHub answered ${r.code}" }
             parseReleases(r.body!!.string())
@@ -188,7 +188,7 @@ class Updates(
     }
 
     private fun fetchLatest(): Release? {
-        val req = Request.Builder().url("$RELEASES?per_page=30").header("Accept", "application/vnd.github+json").header("User-Agent", "Spotifry/$currentVersion").build()
+        val req = Request.Builder().url("$RELEASES?per_page=30").header("Accept", "application/vnd.github+json").header("User-Agent", "Pucupucu Music/$currentVersion").build()
         return client.newCall(req).execute().use { r ->
             check(r.isSuccessful) { "GitHub answered ${r.code}" }
             newestPhoneRelease(r.body!!.string())
@@ -198,7 +198,7 @@ class Updates(
     private fun fetchApk(r: Release): File {
         val dir = File(context.cacheDir, "updates").apply { deleteRecursively(); mkdirs() }
         val file = File(dir, "spotifry-${r.version}.apk")
-        client.newCall(Request.Builder().url(r.apkUrl).header("User-Agent", "Spotifry/$currentVersion").build()).execute().use { resp ->
+        client.newCall(Request.Builder().url(r.apkUrl).header("User-Agent", "Pucupucu Music/$currentVersion").build()).execute().use { resp ->
             check(resp.isSuccessful) { "download failed: ${resp.code}" }
             val body = resp.body!!
             file.outputStream().use { out ->
@@ -228,7 +228,7 @@ class Updates(
     }
 
     companion object {
-        private const val RELEASES = "https://api.github.com/repos/Alnyz/spotifry/releases"
+        private const val RELEASES = "https://api.github.com/repos/ky-Mind/pucupucu-music/releases"
         const val LOG = "change_log"
         const val LAST_CHECK = UPDATE_LAST_CHECK
         const val LATER = UPDATE_LATER

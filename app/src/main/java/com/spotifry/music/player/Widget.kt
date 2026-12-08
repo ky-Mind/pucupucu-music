@@ -76,7 +76,7 @@ object Widget {
                 setViewLayoutHeight(R.id.widget_info, it, android.util.TypedValue.COMPLEX_UNIT_DIP)
             }
             setColorStateList(R.id.widget_root, "setBackgroundTintList", ColorStateList.valueOf(scheme.surface.toArgb()))
-            setTextViewText(R.id.widget_title, p.getString("title", null) ?: "Spotifry")
+            setTextViewText(R.id.widget_title, p.getString("title", null) ?: "Pucupucu Music")
             setTextViewText(R.id.widget_artist, p.getString("artist", null) ?: "Tap to open")
             setTextColor(R.id.widget_title, scheme.onSurface.toArgb())
             setTextColor(R.id.widget_artist, scheme.onSurfaceVariant.toArgb())

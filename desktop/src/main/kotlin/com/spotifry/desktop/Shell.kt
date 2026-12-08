@@ -67,7 +67,7 @@ fun TopBar(
         Spacer(Modifier.weight(1f))
         jumpBar(tight)
         // a newer version out: a small accent pill by the gear, which downloads and installs it (or opens its page where it can't)
-        if (update != null) Tip("Spotifry ${update.version} is out.") {
+        if (update != null) Tip("Pucupucu Music ${update.version} is out.") {
             Row(
                 Modifier.height(38.dp).clip(CircleShape).background(Palette.accent).clickable(onClick = onUpdate).padding(horizontal = if (tight) 11.dp else 14.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -84,7 +84,7 @@ fun TopBar(
 
 @Composable
 private fun buildLogo() = androidx.compose.ui.text.buildAnnotatedString {
-    append("Spotifry")
+    append("Pucupucu Music")
     pushStyle(androidx.compose.ui.text.SpanStyle(color = Palette.accent)); append("."); pop()
 }
 

@@ -52,13 +52,13 @@ compose.desktop {
             linux { iconFile.set(project.file("packaging/spotifry.png")); appCategory = "AudioVideo" }
             windows {
                 iconFile.set(project.file("packaging/spotifry.ico"))
-                menuGroup = "Spotifry"; shortcut = true; perUserInstall = true; dirChooser = true
+                menuGroup = "Pucupucu Music"; shortcut = true; perUserInstall = true; dirChooser = true
                 upgradeUuid = "6e0f4f0e-3f0c-4a54-9a8b-7a1f2c5d9b31"
             }
             // no Apple developer account: the app is signed only by itself, so the first start needs "Open Anyway" in Privacy & Security
             macOS {
                 iconFile.set(project.file("packaging/spotifry.icns"))
-                packageName = "Spotifry"; dockName = "Spotifry"
+                packageName = "PucupucuMusic"; dockName = "Pucupucu Music"
                 bundleID = "com.spotifry.desktop"
                 appCategory = "public.app-category.music"
                 minimumSystemVersion = "12.0"

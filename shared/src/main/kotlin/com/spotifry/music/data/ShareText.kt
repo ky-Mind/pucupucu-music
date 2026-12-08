@@ -6,7 +6,7 @@ import com.spotifry.music.data.source.isLocal
 /** The words used when a song or playlist is sent as text, and reading them back in Spotifry. */
 object ShareText {
     private const val NO_LINK = "(a file on my phone, no link)"
-    private val header = Regex("^(.+) · \\d+ songs?, shared from Spotifry$")
+    private val header = Regex("^(.+) · \\d+ songs?, shared from Pucupucu Music$")
     private val idIn = Regex("(?:youtu\\.be/|[?&]v=|/shorts/)([A-Za-z0-9_-]{11})")
 
     fun link(song: Song) = "https://youtu.be/${song.id}"
@@ -14,7 +14,7 @@ object ShareText {
     fun song(song: Song) = "${line(song)}\n${link(song)}"
 
     fun playlist(name: String, songs: List<Song>) = buildString {
-        append("$name · ${songs.size} ${if (songs.size == 1) "song" else "songs"}, shared from Spotifry\n")
+        append("$name · ${songs.size} ${if (songs.size == 1) "song" else "songs"}, shared from Pucupucu Music\n")
         // numbered, so a message WhatsApp cuts short shows how far it got; no "https://" to fit more (youtu.be/… stays tappable)
         songs.forEachIndexed { i, s -> append("\n${i + 1}. ${line(s)}\n${if (s.isLocal) NO_LINK else link(s).removePrefix("https://")}") }
     }

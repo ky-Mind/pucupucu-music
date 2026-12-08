@@ -20,8 +20,8 @@ class AudioPipelineTest {
 
     @Test fun `the sound set shows only while headphones and the speaker keep their own`() {
         assertTrue(pipelineGroups(input())[1].rows.none { it.title == "Sound set" })
-        assertEquals("Phone speaker", row(pipelineGroups(input().copy(soundSet = com.spotifry.music.data.Settings.SPEAKER)), "Spotifry", "Sound set").detail)
-        assertEquals("Headphones", row(pipelineGroups(input().copy(soundSet = com.spotifry.music.data.Settings.HEADPHONES)), "Spotifry", "Sound set").detail)
+        assertEquals("Phone speaker", row(pipelineGroups(input().copy(soundSet = com.spotifry.music.data.Settings.SPEAKER)), "Pucupucu Music", "Sound set").detail)
+        assertEquals("Headphones", row(pipelineGroups(input().copy(soundSet = com.spotifry.music.data.Settings.HEADPHONES)), "Pucupucu Music", "Sound set").detail)
     }
 
     @Test fun `the source says where the song really comes from`() {
@@ -35,7 +35,7 @@ class AudioPipelineTest {
 
     @Test fun `four groups in order, nothing of Spotifry's lit when everything is off`() {
         val g = pipelineGroups(input())
-        assertEquals(listOf("Input", "Spotifry", "Android", "Output"), g.map { it.name })
+        assertEquals(listOf("Input", "Pucupucu Music", "Android", "Output"), g.map { it.name })
         assertFalse(g[1].lit)
         assertFalse(g[2].lit)
     }
@@ -50,10 +50,10 @@ class AudioPipelineTest {
     @Test fun `equalizer and same volume light the Spotifry group and its rows`() {
         val g = pipelineGroups(input(eqOn = true, leveling = true))
         assertTrue(g[1].lit)
-        assertEquals("HD 600", row(g, "Spotifry", "Equalizer").detail)
-        assertTrue(row(g, "Spotifry", "Equalizer").hot)
-        assertEquals("On · −2.1 dB", row(g, "Spotifry", "Same volume for every song").detail)
-        assertEquals("32-bit float PCM", row(g, "Spotifry", "Processing format").detail)
+        assertEquals("HD 600", row(g, "Pucupucu Music", "Equalizer").detail)
+        assertTrue(row(g, "Pucupucu Music", "Equalizer").hot)
+        assertEquals("On · −2.1 dB", row(g, "Pucupucu Music", "Same volume for every song").detail)
+        assertEquals("32-bit float PCM", row(g, "Pucupucu Music", "Processing format").detail)
     }
 
     @Test fun `a rate change is Android's, lights its group and not Spotifry's`() {
@@ -75,7 +75,7 @@ class AudioPipelineTest {
 
     @Test fun `what is not known shows a dash`() {
         val g = pipelineGroups(input(r = AudioReadings(), mixer = null, direct = null))
-        assertEquals("—", row(g, "Spotifry", "Processing format").detail)
+        assertEquals("—", row(g, "Pucupucu Music", "Processing format").detail)
         assertEquals("—", row(g, "Android", "Phone mixer").detail)
         assertEquals("—", row(g, "Android", "Direct path").detail)
         assertEquals("—", row(g, "Output", "Receives").detail)

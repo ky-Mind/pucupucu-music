@@ -68,7 +68,7 @@ class RadioBrowser(private val client: OkHttpClient, private val servers: () -> 
     suspend fun click(uuid: String) = withContext(Dispatchers.IO) {
         runCatching {
             val url = "https://${hosts().first()}/json/url/".toHttpUrl().newBuilder().addPathSegment(uuid).build()
-            client.newCall(Request.Builder().url(url).header("User-Agent", "Spotifry").build()).execute().close()
+            client.newCall(Request.Builder().url(url).header("User-Agent", "Pucupucu Music").build()).execute().close()
         }
         Unit
     }
@@ -86,7 +86,7 @@ class RadioBrowser(private val client: OkHttpClient, private val servers: () -> 
                         if (countryCode.isNotBlank()) addQueryParameter("countrycode", countryCode)
                         if (tag.isNotBlank()) addQueryParameter("tag", tag)
                     }.build()
-                client.newCall(Request.Builder().url(url).header("User-Agent", "Spotifry").build()).execute().use { r ->
+                client.newCall(Request.Builder().url(url).header("User-Agent", "Pucupucu Music").build()).execute().use { r ->
                     if (!r.isSuccessful) throw IOException("radio list answered ${r.code}")
                     return@withContext parseStations(r.body?.string().orEmpty())
                 }

@@ -70,7 +70,7 @@ fun SavedPage(services: Services, go: (Route) -> Unit, modifier: Modifier = Modi
             when (filter) {
                 SavedFilter.NotCopied -> EmptyState("Everything is copied", "Every saved song has a copy in your Music folder.")
                 SavedFilter.Phone -> Column {
-                    EmptyState("No music files here", "Spotifry looks for songs in ${lib.musicFolder.folder.value.path.replaceFirst(System.getProperty("user.home"), "~")} and every folder inside it.")
+                    EmptyState("No music files here", "Pucupucu Music looks for songs in ${lib.musicFolder.folder.value.path.replaceFirst(System.getProperty("user.home"), "~")} and every folder inside it.")
                     Box(Modifier.fillMaxWidth().padding(top = 18.dp), contentAlignment = Alignment.Center) { Pill("Pick another folder") { scope.launch { FilePicker.folder("Pick your music folder", lib.musicFolder.folder.value)?.let { lib.musicFolder.choose(it); lib.musicFolder.refresh() } } } }
                 }
                 SavedFilter.Lately -> EmptyState("Nothing played lately", "Songs you play from Saved show up here.")

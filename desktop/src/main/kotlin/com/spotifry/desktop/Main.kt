@@ -149,7 +149,7 @@ fun productionServices(): Services {
     }
     // a song already looked up keeps its old source; forget the links so the next play asks again
     scope.launch { kotlinx.coroutines.flow.combine(settings.jioSaavn, settings.monochrome, ::Pair).drop(1).collect { resolver.clear() } }
-    val brainz = com.spotifry.music.data.spotifried.MusicBrainz(client, userAgent = "Spotifry/$APP_VERSION (https://github.com/Alnyz/spotifry)")
+    val brainz = com.spotifry.music.data.spotifried.MusicBrainz(client, userAgent = "Pucupucu Music/$APP_VERSION (https://github.com/ky-Mind/pucupucu-music)")
     lateinit var services: Services
     services = Services(scope, source, library, player, player::setVolume, lyrics = library.lyrics::get, close = { services.mpris?.close(); player.close(); replay.close(); library.db.close() }, sleep = SleepTimer(scope, player), replay = replay, listening = player::listening,
         lookUpYears = { lookUpSongYears(library, scope, brainz) }, notice = player.notice, output = output, sound = player.sound, betterComing = better.coming)
@@ -208,7 +208,7 @@ private object LoggedErrors : androidx.compose.ui.window.WindowExceptionHandlerF
 
 @androidx.compose.runtime.Composable
 private fun ApplicationScope.StartFailedWindow(error: Throwable?) {
-    Window(onCloseRequest = ::exitApplication, title = "Spotifry", state = rememberWindowState(size = DpSize(720.dp, 480.dp))) {
+    Window(onCloseRequest = ::exitApplication, title = "Pucupucu Music", state = rememberWindowState(size = DpSize(720.dp, 480.dp))) {
         SpotifryTheme { StartFailed(error) }
     }
 }
@@ -224,9 +224,9 @@ private fun ApplicationScope.MainWindow(services: Services, restarting: Boolean,
     if (trayOk && !restarting) {
         val st by services.player.state.collectAsState()
         Tray(
-            androidx.compose.ui.graphics.vector.rememberVectorPainter(if (Platform.isLinux) Logo.tray else Logo.image), tooltip = "Spotifry", onAction = { shown = true; services.raise() },
+            androidx.compose.ui.graphics.vector.rememberVectorPainter(if (Platform.isLinux) Logo.tray else Logo.image), tooltip = "Pucupucu Music", onAction = { shown = true; services.raise() },
             menu = {
-                Item("Open Spotifry", onClick = { shown = true; services.raise() })
+                Item("Open Pucupucu Music", onClick = { shown = true; services.raise() })
                 Item(if (st.wantsPlay) "Pause" else "Play", onClick = { services.player.toggle() })
                 Item("Next", onClick = { services.player.next() })
                 Separator()
@@ -237,7 +237,7 @@ private fun ApplicationScope.MainWindow(services: Services, restarting: Boolean,
     val windowState = rememberWindowState(size = DpSize(1280.dp, 800.dp))
     val before = remember { arrayOf(androidx.compose.ui.window.WindowPlacement.Floating) }
     Window(
-        visible = shown, onCloseRequest = { if (trayOk) shown = false else { services.close(); exitApplication() } }, title = "Spotifry", icon = icon,
+        visible = shown, onCloseRequest = { if (trayOk) shown = false else { services.close(); exitApplication() } }, title = "Pucupucu Music", icon = icon,
         state = windowState, onPreviewKeyEvent = { fullScreenKey(it, windowState, before) },
     ) {
         LaunchedEffect(services) {
@@ -285,11 +285,11 @@ fun StartFailed(error: Throwable?) {
         androidx.compose.ui.Modifier.fillMaxSize().background(Palette.bg).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(40.dp),
         verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
     ) {
-        androidx.compose.material3.Text(if (missing) "Spotifry needs mpv" else "Spotifry couldn't start", fontSize = 28.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+        androidx.compose.material3.Text(if (missing) "Pucupucu Music needs mpv" else "Pucupucu Music couldn't start", fontSize = 28.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
         androidx.compose.foundation.text.selection.SelectionContainer { androidx.compose.material3.Text(
-            if (missing && Platform.isWindows) "Spotifry plays music through mpv, which should come inside Spotifry, and it can't be started. Install Spotifry again, or put mpv.exe next to Spotifry's own files."
-            else if (missing && Platform.isMac) "Spotifry plays music through mpv, which should come inside Spotifry, and it can't be started. Download Spotifry again and drag it into Applications."
-            else if (missing) "Spotifry plays music through mpv, and mpv isn't installed. Install it with your package manager, for example:\n\n    sudo pacman -S mpv\n    sudo apt install mpv\n\nThen open Spotifry again."
+            if (missing && Platform.isWindows) "Pucupucu Music plays music through mpv, which should come inside Pucupucu Music, and it can't be started. Install Pucupucu Music again, or put mpv.exe next to Pucupucu Music's own files."
+            else if (missing && Platform.isMac) "Pucupucu Music plays music through mpv, which should come inside Pucupucu Music, and it can't be started. Download Pucupucu Music again and drag it into Applications."
+            else if (missing) "Pucupucu Music plays music through mpv, and mpv isn't installed. Install it with your package manager, for example:\n\n    sudo pacman -S mpv\n    sudo apt install mpv\n\nThen open Pucupucu Music again."
             else "Something went wrong while starting: ${error?.message ?: "unknown error"}",
             color = Palette.ink2, fontSize = 15.sp, lineHeight = 22.sp, modifier = androidx.compose.ui.Modifier.padding(top = 14.dp),
         ) }

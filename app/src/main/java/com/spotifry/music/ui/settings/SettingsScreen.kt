@@ -78,7 +78,7 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, bottomInset: Dp, o
                 NavRow(com.spotifry.music.ui.Icons.Lyrics, "Lyrics", "${sources.count { it !in lyricsOff }} of ${sources.size} sources on") { onOpen(Routes.SETTINGS_LYRICS) }
             }
             Group("") {
-                NavRow(com.spotifry.music.ui.Icons.Storage, "Storage & backup", storage?.let { "${Formatter.formatShortFileSize(context, it.savedBytes + it.songCacheBytes + it.coverBytes + it.dbBytes)} used by Spotifry" } ?: "Counting…") { onOpen(Routes.STORAGE) }
+                NavRow(com.spotifry.music.ui.Icons.Storage, "Storage & backup", storage?.let { "${Formatter.formatShortFileSize(context, it.savedBytes + it.songCacheBytes + it.coverBytes + it.dbBytes)} used by Pucupucu Music" } ?: "Counting…") { onOpen(Routes.STORAGE) }
                 NavRow(com.spotifry.music.ui.Icons.History, "History", "Searches and listening history") { onOpen(Routes.SETTINGS_HISTORY) }
             }
             Group("") {

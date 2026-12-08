@@ -9,23 +9,23 @@ class UpdatesTest {
         """{"tag_name":"$tag","html_url":"https://github.com/x/releases/tag/$tag","draft":$draft,"prerelease":false,"assets":[${assets.joinToString(",") { "{\"name\":\"$it\"}" }}]}"""
 
     @Test fun phoneReleasesAreSkipped() {
-        val json = "[" + listOf(release("v0.14.0", "spotifry-0.14.0.apk"), release("desktop-v0.3.0", "Spotifry-0.3.0-x86_64.AppImage"), release("desktop-v0.2.0", "Spotifry-0.2.0-x86_64.AppImage")).joinToString(",") + "]"
+        val json = "[" + listOf(release("v0.14.0", "spotifry-0.14.0.apk"), release("desktop-v0.3.0", "Pucupucu Music-0.3.0-x86_64.AppImage"), release("desktop-v0.2.0", "Pucupucu Music-0.2.0-x86_64.AppImage")).joinToString(",") + "]"
         assertEquals(DesktopRelease("0.3.0", "https://github.com/x/releases/tag/desktop-v0.3.0"), newestDesktopRelease(json, windows = false, mac = false))
     }
 
     @Test fun draftsDontCountAndNoAppImageIsNothing() {
-        assertNull(newestDesktopRelease("[" + release("desktop-v0.4.0", "Spotifry-0.4.0-x86_64.AppImage", draft = true) + "," + release("v0.14.0", "a.apk") + "]", windows = false, mac = false))
+        assertNull(newestDesktopRelease("[" + release("desktop-v0.4.0", "Pucupucu Music-0.4.0-x86_64.AppImage", draft = true) + "," + release("v0.14.0", "a.apk") + "]", windows = false, mac = false))
     }
 
     @Test fun eachSystemLooksForItsOwnFile() {
-        val json = "[" + release("desktop-v0.7.0", "Spotifry-0.7.0-windows-x64.msi") + "," + release("desktop-v0.6.0", "Spotifry-0.6.0-x86_64.AppImage") + "," + release("desktop-v0.5.0", "Spotifry-0.5.0-macos-arm64.dmg") + "]"
+        val json = "[" + release("desktop-v0.7.0", "Pucupucu Music-0.7.0-windows-x64.msi") + "," + release("desktop-v0.6.0", "Pucupucu Music-0.6.0-x86_64.AppImage") + "," + release("desktop-v0.5.0", "Pucupucu Music-0.5.0-macos-arm64.dmg") + "]"
         assertEquals("0.7.0", newestDesktopRelease(json, windows = true)!!.version)
         assertEquals("0.5.0", newestDesktopRelease(json, windows = false, mac = true)!!.version)
         assertEquals("0.6.0", newestDesktopRelease(json, windows = false, mac = false)!!.version)
     }
 
     @Test fun theNewestWinsWhateverTheOrder() {
-        val json = "[" + release("d2", "Spotifry-0.2.0-x86_64.AppImage") + "," + release("d10", "Spotifry-0.10.0-x86_64.AppImage") + "]"
+        val json = "[" + release("d2", "Pucupucu Music-0.2.0-x86_64.AppImage") + "," + release("d10", "Pucupucu Music-0.10.0-x86_64.AppImage") + "]"
         assertEquals("0.10.0", newestDesktopRelease(json, windows = false, mac = false)!!.version)
     }
 
@@ -37,8 +37,8 @@ class UpdatesTest {
 
     @Test fun swappingReplacesTheFileAndMakesItRunnable() {
         val dir = createTempDir().also { it.deleteOnExit() }
-        val old = java.io.File(dir, "Spotifry.AppImage").apply { writeText("old") }
-        val new = java.io.File(dir, "Spotifry.AppImage.new").apply { writeText("new") }
+        val old = java.io.File(dir, "Pucupucu Music.AppImage").apply { writeText("old") }
+        val new = java.io.File(dir, "Pucupucu Music.AppImage.new").apply { writeText("new") }
         swapIn(new, old)
         assertEquals("new", old.readText()); assertEquals(false, new.exists()); assertEquals(true, old.canExecute())
     }
@@ -53,7 +53,7 @@ class UpdatesTest {
         server.start()
         try {
             val dir = createTempDir().also { it.deleteOnExit() }
-            val running = java.io.File(dir, "Spotifry.AppImage").apply { writeText("old") }
+            val running = java.io.File(dir, "Pucupucu Music.AppImage").apply { writeText("old") }
             val base = "http://127.0.0.1:${server.address.port}/"
             val updates = Updates(okhttp3.OkHttpClient(), com.spotifry.music.data.MemoryPrefs(), files = base)
             updates.install(DesktopRelease("9.9.9", "page", base + "f", bytes.size.toLong(), sum), running.path)
@@ -61,7 +61,7 @@ class UpdatesTest {
             while (updates.progress.value?.step == UpdateStep.Working && System.currentTimeMillis() < end) Thread.sleep(50)
             assertEquals(UpdateStep.Done, updates.progress.value?.step ?: error("nothing happened"))
             assertEquals(bytes.size.toLong(), running.length()); assertEquals(true, running.canExecute())
-            assertEquals(listOf("Spotifry.AppImage"), dir.list()!!.toList())
+            assertEquals(listOf("Pucupucu Music.AppImage"), dir.list()!!.toList())
         } finally { server.stop(0) }
     }
 }

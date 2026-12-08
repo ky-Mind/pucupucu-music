@@ -13,7 +13,7 @@ class ShareTextTest {
     @Test fun playlistRoundTrip() {
         val text = ShareText.playlist("Road trip", listOf(a, file, b))
         assertEquals(
-            "Road trip · 3 songs, shared from Spotifry\n\n1. Paper Lanterns – Mira Vale\nyoutu.be/dQ7xk2LmPa0\n" +
+            "Road trip · 3 songs, shared from Pucupucu Music\n\n1. Paper Lanterns – Mira Vale\nyoutu.be/dQ7xk2LmPa0\n" +
                 "2. beach-mix-final – Unknown artist\n(a file on my phone, no link)\n3. Rock – Live – The Pines\nyoutu.be/Hk2p9QvLm3s",
             text,
         )
@@ -25,7 +25,7 @@ class ShareTextTest {
     }
 
     @Test fun olderNumberedListsStillRead() {
-        val old = "Road trip · 1 song, shared from Spotifry\n\n1. Paper Lanterns – Mira Vale\nhttps://youtu.be/dQ7xk2LmPa0"
+        val old = "Road trip · 1 song, shared from Pucupucu Music\n\n1. Paper Lanterns – Mira Vale\nhttps://youtu.be/dQ7xk2LmPa0"
         assertEquals(listOf("Paper Lanterns"), ShareText.read(old)!!.songs.map { it.title })
     }
 

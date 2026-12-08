@@ -22,7 +22,7 @@ object FilePicker {
     suspend fun save(title: String, defaultName: String): File? = withContext(Dispatchers.IO) {
         val start = File(System.getProperty("user.home"), defaultName).path
         when {
-            has("kdialog") -> run("kdialog", "--title", title, "--getsavefilename", start, "*.zip|Spotifry backup (*.zip)")
+            has("kdialog") -> run("kdialog", "--title", title, "--getsavefilename", start, "*.zip|Pucupucu Music backup (*.zip)")
             has("zenity") -> run("zenity", "--file-selection", "--save", "--confirm-overwrite", "--title=$title", "--filename=$start")
             else -> awt(title, FileDialog.SAVE, defaultName)
         }
@@ -31,7 +31,7 @@ object FilePicker {
     suspend fun open(title: String): File? = withContext(Dispatchers.IO) {
         val start = System.getProperty("user.home") + "/"
         when {
-            has("kdialog") -> run("kdialog", "--title", title, "--getopenfilename", start, "*.zip|Spotifry backup (*.zip)")
+            has("kdialog") -> run("kdialog", "--title", title, "--getopenfilename", start, "*.zip|Pucupucu Music backup (*.zip)")
             has("zenity") -> run("zenity", "--file-selection", "--title=$title", "--filename=$start", "--file-filter=*.zip")
             else -> awt(title, FileDialog.LOAD, null)
         }

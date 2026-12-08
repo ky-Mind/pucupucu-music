@@ -17,7 +17,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class MusicBrainzTest {
     private val server = MockWebServer()
-    private fun mb() = MusicBrainz(OkHttpClient(), server.url("/").toString().trimEnd('/'), "Spotifry/1 (test)")
+    private fun mb() = MusicBrainz(OkHttpClient(), server.url("/").toString().trimEnd('/'), "Pucupucu Music/1 (test)")
 
     @After fun stop() = runCatching { server.shutdown() }.let { }
 
@@ -43,7 +43,7 @@ class MusicBrainzTest {
     @Test fun sendsTheUserAgent() = runBlocking {
         server.enqueue(MockResponse().setBody(body()))
         mb().yearOf("Fly", "Band")
-        assertEquals("Spotifry/1 (test)", server.takeRequest().getHeader("User-Agent"))
+        assertEquals("Pucupucu Music/1 (test)", server.takeRequest().getHeader("User-Agent"))
     }
 
     @Test fun findsTheYearOverHttp() = runBlocking {

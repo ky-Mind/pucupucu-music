@@ -18,12 +18,12 @@ import androidx.compose.ui.text.platform.Font
 
 /** Accent colours with a bright shade for the dark theme and a deeper one for the light theme, as on the phone. */
 enum class AccentChoice(val label: String, val dark: Color, val light: Color) {
-    EMBER("Ember orange", Color(0xFFFF8A3D), Color(0xFFC2410C)),
+    EMBER("Ember orange", Color(0xFF8DBF6A), Color(0xFF3D6436)),
     BLUE("Blue", Color(0xFF5B95FF), Color(0xFF1F5FD6)),
     GOLDEN("Golden", Color(0xFFF5B03D), Color(0xFF9A5800)),
     CHILI("Chili red", Color(0xFFFF6A55), Color(0xFFC42B1C)),
     /** Picked by hand: the real shades come from [readableAccent], so these two are only a start. */
-    CUSTOM("Custom", Color(0xFFFF8A3D), Color(0xFFC2410C));
+    CUSTOM("Custom", Color(0xFF8DBF6A), Color(0xFF3D6436));
 
     companion object {
         /** A backup from the phone may hold "PHONE" (the wallpaper's colour), which has no meaning here: it shows as Ember. */

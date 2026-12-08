@@ -235,7 +235,7 @@ fun AboutSettings(updates: com.spotifry.music.data.Updates, errorLog: com.spotif
     Page("About", onBack, bottomInset) {
         Group("") {
             Item(
-                "Spotifry",
+                "Pucupucu Music",
                 "Version ${BuildConfig.VERSION_NAME}" + when (update) {
                     is UpdateState.Downloading -> " · downloading ${newer!!.version}…"
                     UpdateState.None -> ""
@@ -255,6 +255,7 @@ fun AboutSettings(updates: com.spotifry.music.data.Updates, errorLog: com.spotif
             )
             Item("Music from YouTube", "Through NewPipe Extractor ${BuildConfig.NEWPIPE_VERSION}.")
             Item("Lyrics", "Each source gets the song's title, artist and length.")
+            Item("Based on Spotifry", "Pucupucu Music is a modified version of Spotifry by Alnyz (github.com/Alnyz/spotifry), under the GPL-3.0 license. Source code: github.com/ky-Mind/pucupucu-music")
         }
         ErrorLogGroup(errorLog)
     }
@@ -271,7 +272,7 @@ internal fun ErrorLogGroup(errorLog: com.spotifry.music.data.ErrorLog) {
             if (empty) "Nothing went wrong lately." else "What went wrong lately, with your app and Android version, to paste into a bug report. It stays on this phone.",
             onClick = {
                 val system = "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}, Android ${android.os.Build.VERSION.RELEASE}"
-                val clip = android.content.ClipData.newPlainText("Spotifry error log", errorLog.report(BuildConfig.VERSION_NAME, BuildConfig.NEWPIPE_VERSION, system))
+                val clip = android.content.ClipData.newPlainText("Pucupucu Music error log", errorLog.report(BuildConfig.VERSION_NAME, BuildConfig.NEWPIPE_VERSION, system))
                 context.getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(clip)
                 // Android 13 and newer show their own note when something is copied
                 if (android.os.Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(context, "Copied", android.widget.Toast.LENGTH_SHORT).show()
