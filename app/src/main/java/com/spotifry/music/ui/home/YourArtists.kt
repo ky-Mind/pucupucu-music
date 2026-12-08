@@ -92,7 +92,7 @@ private fun ArtistCircle(a: PickedArtist, onOpen: (PickedArtist) -> Unit) {
 @Composable
 private fun ArtistSong(s: Song, onPlay: () -> Unit) {
     Column(Modifier.width(132.dp).clickable(onClickLabel = "Play", onClick = onPlay)) {
-        CoverArt(s.id, s.thumbnailUrl, s.localThumbPath, Modifier.size(132.dp), RoundedCornerShape(14.dp), shelf = true)
+        CoverArt(s.id, s.thumbnailUrl, s.localThumbPath, Modifier.size(132.dp), RoundedCornerShape(4.dp), shelf = true)
         Text(s.title, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(s.artist, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }

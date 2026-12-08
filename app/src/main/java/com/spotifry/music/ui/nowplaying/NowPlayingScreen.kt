@@ -342,7 +342,7 @@ private fun Tools(mode: NowPlayingMode, output: OutputInfo, onMode: (NowPlayingM
         if (live) Spacer(Modifier.size(48.dp)) else
         ModeButton(Icons.LyricsBubble, "Lyrics", mode == NowPlayingMode.Lyrics) { onMode(if (mode == NowPlayingMode.Lyrics) NowPlayingMode.Cover else NowPlayingMode.Lyrics) }
         Row(
-            Modifier.weight(1f, fill = false).height(48.dp).clip(RoundedCornerShape(24.dp))
+            Modifier.weight(1f, fill = false).height(48.dp).clip(RoundedCornerShape(4.dp))
                 .clickable(role = Role.Button, onClickLabel = "Change output", onClick = onOutput)
                 .semantics(mergeDescendants = true) { contentDescription = "Audio output: ${output.name}" }.padding(horizontal = 14.dp),
             Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
@@ -381,7 +381,7 @@ private fun LiveControls(state: PlayerUiState, onToggle: () -> Unit, modifier: M
 @Composable
 private fun ModeButton(icon: ImageVector, label: String, on: Boolean, onClick: () -> Unit) {
     Box(
-        Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).let { if (on) it.background(Dim) else it }
+        Modifier.size(48.dp).clip(RoundedCornerShape(4.dp)).let { if (on) it.background(Dim) else it }
             .clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label; selected = on },
         Alignment.Center,
     ) { Icon(icon, null, tint = if (on) LocalContentColor.current else Faint) }
@@ -429,7 +429,7 @@ private fun ModeView(
             ) { Box(Modifier.size(36.dp, 4.dp).clip(CircleShape).background(LocalContentColor.current.copy(alpha = .5f))) }
             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Row(
-                    Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = "Back to the cover") { onMode(NowPlayingMode.Cover) }.padding(12.dp),
+                    Modifier.weight(1f).clip(RoundedCornerShape(4.dp)).clickable(onClickLabel = "Back to the cover") { onMode(NowPlayingMode.Cover) }.padding(12.dp),
                     Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
                 ) {
                     Cover(song.id, song.thumbnailUrl, song.localThumbPath, 64.dp, radius = 8.dp)
@@ -551,7 +551,7 @@ internal fun ProgressBar(state: PlayerUiState, position: () -> Long, modifier: M
         Box(Modifier.fillMaxWidth().height(32.dp)) {
             Text(formatTime(played), Modifier.align(Alignment.CenterStart), style = small, color = Faint)
             state.quality?.let {
-                QualityPill(it, Modifier.align(Alignment.Center).fillMaxHeight().clip(RoundedCornerShape(8.dp))
+                QualityPill(it, Modifier.align(Alignment.Center).fillMaxHeight().clip(RoundedCornerShape(4.dp))
                     .let { m -> if (onQuality != null) m.clickable(onClickLabel = "Show audio path", onClick = onQuality) else m }.padding(horizontal = 8.dp))
             }
             Row(

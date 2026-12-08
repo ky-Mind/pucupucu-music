@@ -220,7 +220,7 @@ internal fun ArtistPage(
                     LoadingShapes(Modifier.padding(start = 20.dp, end = 8.dp)) {
                         // the real heading, unseen, so the first song lands where the first shape is at any text size
                         Box(Modifier.padding(top = 28.dp, bottom = 8.dp)) {
-                            LoadingBox(Modifier.matchParentSize(), RoundedCornerShape(6.dp))
+                            LoadingBox(Modifier.matchParentSize(), RoundedCornerShape(4.dp))
                             Text("Top songs", Modifier.clearAndSetSemantics {}, Color.Transparent, fontFamily = Bodoni, fontWeight = FontWeight.SemiBold, fontSize = 26.sp, letterSpacing = (-.26).sp)
                         }
                         repeat(5) { LoadingRow() }
@@ -296,7 +296,7 @@ private fun Heading(text: String) =
 /** The first album, on glass; the plus does what Save as playlist does on an album page. */
 @Composable
 private fun AlbumCard(a: PageLink, actions: PageActions) {
-    val shape = RoundedCornerShape(26.dp)
+    val shape = RoundedCornerShape(4.dp)
     Row(
         Modifier.padding(horizontal = 20.dp).fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.onBackground.copy(alpha = .06f)).border(1.dp, MaterialTheme.colorScheme.onBackground.copy(alpha = .06f), shape)
             .clickable(onClickLabel = "Open album") { actions.open(a) }.padding(12.dp),
@@ -323,7 +323,7 @@ private fun TopSongRow(s: Song, plays: Int, onClick: () -> Unit, onMore: () -> U
     ) {
         Box(Modifier.size(48.dp)) {
             Cover(s.id, s.thumbnailUrl, s.localThumbPath, 48.dp, radius = 9.dp)
-            if (current) Box(Modifier.matchParentSize().clip(RoundedCornerShape(9.dp)).background(Color.Black.copy(alpha = .5f)), contentAlignment = Alignment.Center) { PlayingBars(now!!.playing) }
+            if (current) Box(Modifier.matchParentSize().clip(RoundedCornerShape(4.dp)).background(Color.Black.copy(alpha = .5f)), contentAlignment = Alignment.Center) { PlayingBars(now!!.playing) }
         }
         Column(Modifier.weight(1f)) {
             Text(

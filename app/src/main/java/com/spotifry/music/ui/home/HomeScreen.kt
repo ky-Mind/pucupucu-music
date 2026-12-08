@@ -220,7 +220,7 @@ fun HomeContent(
             item { CardRowShape(132.dp, 8.dp, title = "Your playlists") }
             artistItems(artists, onOpenArtist, { list, i -> onPlay(list, i, "From your artists") }, onPickArtists)
             mostPlayedShape()
-            item { LoadingShapes { SectionTitle("Keep listening"); LoadingBox(Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(86.dp), RoundedCornerShape(20.dp)) } }
+            item { LoadingShapes { SectionTitle("Keep listening"); LoadingBox(Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(86.dp), RoundedCornerShape(4.dp)) } }
             // the moods depend on how much was played, so they wait for the read
             return@LazyColumn
         }
@@ -259,7 +259,7 @@ fun HomeContent(
         artistItems(artists, onOpenArtist, { list, i -> onPlay(list, i, "From your artists") }, onPickArtists, fade)
         // the start card already offers this when no artists are picked
         if (recent.isEmpty() && playlists.isEmpty() && artists.artists.isNotEmpty()) item {
-            Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface)) {
+            Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp).fillMaxWidth().then(com.spotifry.music.ui.theme.PixelCard)) {
                 ImportWay(onImport)
             }
         }
@@ -279,12 +279,12 @@ fun HomeContent(
         if (songs.isNotEmpty()) item {
             val s = recent[0]
             // one song queued alone: when it ends, the player adds similar songs, so this plays as a mix
-            MixCard({ CoverArt(s.id, s.thumbnailUrl, s.thumbPath, it, RoundedCornerShape(10.dp)) }, "Mix from ${s.title}", "Plays it, then similar songs", Modifier.fadeIn(fade)) {
+            MixCard({ CoverArt(s.id, s.thumbnailUrl, s.thumbPath, it, RoundedCornerShape(4.dp)) }, "Mix from ${s.title}", "Plays it, then similar songs", Modifier.fadeIn(fade)) {
                 onPlay(listOf(songs[0]), 0, "Mix from ${songs[0].title}")
             }
         }
         items(timeMixes, key = { "time-" + it.kind }) { m ->
-            MixCard({ CoverMosaic(m.songs.take(4), it.clip(RoundedCornerShape(10.dp)), large = false) }, m.title, m.line, Modifier.fadeIn(fade).padding(top = 10.dp)) {
+            MixCard({ CoverMosaic(m.songs.take(4), it.clip(RoundedCornerShape(4.dp)), large = false) }, m.title, m.line, Modifier.fadeIn(fade).padding(top = 10.dp)) {
                 onPlay(m.songs.map { it.toSong() }, 0, m.title)
             }
         }
@@ -347,7 +347,7 @@ private fun Hero(
     title: String, subtitle: String, art: @Composable () -> Unit, tag: String,
     controlIcon: ImageVector, controlLabel: String, openLabel: String, onOpen: () -> Unit, onControl: () -> Unit, accent: Boolean = false,
 ) {
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(4.dp)
     val scheme = MaterialTheme.colorScheme
     Box(
         Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp).fillMaxWidth().splashTarget("hero").clip(shape)
@@ -379,21 +379,21 @@ private fun Hero(
 
 @Composable
 private fun HeroTag(label: String) {
-    Box(Modifier.clip(RoundedCornerShape(14.dp)).background(Color(0x9E08090C)).heightIn(min = 28.dp).padding(horizontal = 11.dp), Alignment.Center) {
+    Box(Modifier.clip(RoundedCornerShape(4.dp)).background(Color(0x9E08090C)).heightIn(min = 28.dp).padding(horizontal = 11.dp), Alignment.Center) {
         Text(label, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
     }
 }
 
 @Composable
 private fun HeroShape() {
-    LoadingShapes { LoadingBox(Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp).fillMaxWidth().height(212.dp).splashTarget("hero"), RoundedCornerShape(22.dp)) }
+    LoadingShapes { LoadingBox(Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp).fillMaxWidth().height(212.dp).splashTarget("hero"), RoundedCornerShape(4.dp)) }
 }
 
 /** Nothing played, no artists, no playlists: says so, and what to do. */
 @Composable
 private fun StartCard(onSearch: () -> Unit, onImport: () -> Unit, onPickArtists: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp).fillMaxWidth().splashTarget("hero").clip(RoundedCornerShape(22.dp)).background(scheme.surface)) {
+    Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp).fillMaxWidth().splashTarget("hero").then(com.spotifry.music.ui.theme.PixelCard)) {
         Text("Nothing played yet", Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 2.dp), style = MaterialTheme.typography.headlineSmall)
         Text("What you play shows up here.", Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
         HorizontalDivider(color = scheme.outlineVariant)
@@ -415,7 +415,7 @@ private fun Way(icon: ImageVector, title: String, line: String, onClick: () -> U
         Modifier.fillMaxWidth().heightIn(min = 68.dp).clickable(onClick = onClick).padding(start = 16.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(scheme.primary.copy(alpha = .16f)), Alignment.Center) {
+        Box(Modifier.size(40.dp).clip(RoundedCornerShape(4.dp)).background(scheme.primary.copy(alpha = .16f)), Alignment.Center) {
             Icon(icon, null, Modifier.size(22.dp), tint = scheme.primary)
         }
         Column(Modifier.weight(1f)) {
@@ -442,7 +442,7 @@ private fun MoodsTitle(onSeeAll: () -> Unit) {
 private fun RecentCard(s: SongEntity, onPlay: () -> Unit, onMore: () -> Unit, splashKey: String? = null) {
     Column(Modifier.width(140.dp).combinedClickable(onClickLabel = "Play", onLongClickLabel = "More options", onLongClick = onMore, onClick = onPlay)) {
         Box {
-            CoverArt(s.id, s.thumbnailUrl, s.thumbPath, Modifier.size(140.dp).splashTarget(splashKey), RoundedCornerShape(14.dp), shelf = true)
+            CoverArt(s.id, s.thumbnailUrl, s.thumbPath, Modifier.size(140.dp).splashTarget(splashKey), RoundedCornerShape(4.dp), shelf = true)
             Box(Modifier.align(Alignment.BottomEnd).padding(8.dp).size(34.dp).clip(CircleShape).background(Color(0xB80C0D10)), Alignment.Center) {
                 Icon(Icons.Play, null, Modifier.size(18.dp), tint = Color.White)
             }
@@ -457,7 +457,7 @@ private fun MixCard(art: @Composable (Modifier) -> Unit, title: String, line: St
     val scheme = MaterialTheme.colorScheme
     Row(
         // grows with very large text instead of cutting the words off
-        modifier.padding(horizontal = 20.dp).fillMaxWidth().heightIn(min = 86.dp).clip(RoundedCornerShape(20.dp))
+        modifier.padding(horizontal = 20.dp).fillMaxWidth().heightIn(min = 86.dp).clip(RoundedCornerShape(4.dp))
             .background(Brush.horizontalGradient(listOf(scheme.primary.copy(alpha = .22f), scheme.surface), endX = 900f))
             .background(scheme.surface.copy(alpha = .35f))
             .clickable(onClickLabel = "Play mix", onClick = onPlay)

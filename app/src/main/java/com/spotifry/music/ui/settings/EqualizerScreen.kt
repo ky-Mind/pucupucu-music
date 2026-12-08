@@ -211,7 +211,7 @@ fun EqualizerScreen(settings: Settings, tap: SpectrumTap, autoEq: AutoEqSource, 
                 if (tab != 3) Column(Modifier.alpha(dim)) {
                 Label("Presets") {
                     Text(
-                        "Reset", Modifier.clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button) { settings.setEq("Flat", List(EQ_BANDS) { 0 }) }.padding(horizontal = 10.dp, vertical = 10.dp),
+                        "Reset", Modifier.clip(RoundedCornerShape(4.dp)).clickable(role = Role.Button) { settings.setEq("Flat", List(EQ_BANDS) { 0 }) }.padding(horizontal = 10.dp, vertical = 10.dp),
                         style = MaterialTheme.typography.labelLarge, color = scheme.onSurface,
                     )
                 }
@@ -258,7 +258,7 @@ private fun ComparePill(on: Boolean, set: (Boolean) -> Unit) {
 
 @Composable
 internal fun Card(content: @Composable ColumnScope.() -> Unit) =
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(MaterialTheme.colorScheme.surface), content = content)
+    Column(Modifier.fillMaxWidth().then(com.spotifry.music.ui.theme.PixelCard), content = content)
 
 @Composable
 private fun Label(text: String, actions: @Composable () -> Unit = {}) {
@@ -281,7 +281,7 @@ internal fun Chip(label: String, selected: Boolean, role: Role = Role.RadioButto
 }
 
 /** The dark box a drawing sits in. */
-private val stageShape = RoundedCornerShape(18.dp)
+private val stageShape = RoundedCornerShape(4.dp)
 
 @Composable
 private fun Modifier.stage(): Modifier {
@@ -459,7 +459,7 @@ private fun BandsTab(levels: List<Int>, bands: EqShape, base: String?, set: (Lis
     Label("Bands") {
         Text(
             if (presetLevels != null) "Back to $base" else "Reset bands",
-            Modifier.alpha(if (canGoBack) 1f else .4f).clip(RoundedCornerShape(12.dp))
+            Modifier.alpha(if (canGoBack) 1f else .4f).clip(RoundedCornerShape(4.dp))
                 .clickable(enabled = canGoBack, role = Role.Button) { if (presetLevels != null) settings.setEq(base, presetLevels) else settings.setEqShape(EqShape.DEFAULT) }
                 .padding(horizontal = 10.dp, vertical = 10.dp),
             style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1,
@@ -611,7 +611,7 @@ private fun SoundSetCard(settings: Settings, on: Boolean, set: String) {
                 else -> "${output.name} · Wired"
             }
             Row(
-                Modifier.padding(horizontal = 12.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(scheme.background).padding(12.dp),
+                Modifier.padding(horizontal = 12.dp).fillMaxWidth().clip(RoundedCornerShape(4.dp)).background(scheme.background).padding(12.dp),
                 Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(40.dp).clip(CircleShape).background(scheme.primary.copy(alpha = .18f)), contentAlignment = Alignment.Center) {

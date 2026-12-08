@@ -167,8 +167,15 @@ fun FadeBar(
                 val centre = pill.width.toFloat() / tabs.size * (selected + 0.5f)
                 pill.moveTo(centre - half, centre + half, pill.width, still)
             }
+            val card = MaterialTheme.colorScheme.surface
+            val ink = MaterialTheme.colorScheme.outline
+            val pillFill = MaterialTheme.colorScheme.secondaryContainer
             Row(
-                Modifier.fillMaxWidth().height(FadeBarSpec.TAB_ROW).padding(horizontal = 8.dp).selectableGroup()
+                // Pucupucu's tab bar: a white card with an ink line on top
+                Modifier.fillMaxWidth().drawBehind {
+                    drawRect(card)
+                    drawRect(ink, Offset.Zero, Size(size.width, 2.dp.toPx()))
+                }.height(FadeBarSpec.TAB_ROW).padding(horizontal = 8.dp).selectableGroup()
                     .onSizeChanged { pill.width = it.width }
                     // the splash's last bar lands on the selected tab's pill
                     .onGloballyPositioned {
@@ -185,21 +192,23 @@ fun FadeBar(
                         val r = pill.right.value.coerceAtMost(size.width)
                         if (selected >= 0 && pill.placedWidth > 0 && r > l) {
                             val ph = FadeBarSpec.PILL_H.toPx()
-                            drawRoundRect(accent.copy(alpha = 0.18f), Offset(l, (size.height - ph) / 2), Size(r - l, ph), CornerRadius(ph / 2))
+                            val top = (size.height - ph) / 2
+                            drawRoundRect(pillFill, Offset(l, top), Size(r - l, ph), CornerRadius(9.dp.toPx()))
+                            drawRoundRect(ink, Offset(l, top), Size(r - l, ph), CornerRadius(9.dp.toPx()), style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
                         }
                     },
                 Arrangement.SpaceEvenly,
             ) {
                 tabs.forEachIndexed { i, t -> Tab(t, i == selected, still) { onTab(t.route) } }
             }
-            Box(Modifier.height(navInset))
+            Box(Modifier.fillMaxWidth().height(navInset).drawBehind { drawRect(card) })
         }
     }
 }
 
 @Composable
 private fun RowScope.Tab(tab: BarTab, selected: Boolean, still: Boolean, onClick: () -> Unit) {
-    val target = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+    val target = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
     val color by animateColorAsState(target, if (still) tween(0) else tween(180), label = "tab icon")
     // icons only: the name is for screen readers. The whole 52 dp column is the tap target and shows no press effect of its own:
     // the pill moving to the tab is the feedback

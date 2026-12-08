@@ -355,7 +355,7 @@ private fun OrderButton(order: PlaylistOrder, onOrder: (PlaylistOrder) -> Unit, 
         IconButton({ open = true }, Modifier.size(48.dp), colors = androidx.compose.material3.IconButtonDefaults.iconButtonColors(containerColor = scheme.surface, contentColor = scheme.onSurface)) {
             Icon(Icons.Sort, "Order: ${order.label}", Modifier.size(20.dp))
         }
-        DropdownMenu(open, { open = false }, shape = RoundedCornerShape(16.dp)) {
+        DropdownMenu(open, { open = false }, shape = RoundedCornerShape(4.dp)) {
             PlaylistOrder.entries.forEach { o ->
                 val on = o == order
                 DropdownMenuItem(
@@ -396,7 +396,7 @@ internal fun OrderEditor(songs: List<SongEntity>, bottomInset: Dp, onDone: (List
                 ReorderableItem(reorder, key = s.id) { dragging ->
                     val lift by animateDpAsState(if (dragging) 8.dp else 0.dp, label = "lift")
                     Surface(
-                        Modifier.longPressDraggableHandle(), shape = RoundedCornerShape(14.dp), shadowElevation = lift,
+                        Modifier.longPressDraggableHandle(), shape = RoundedCornerShape(4.dp), shadowElevation = lift,
                         color = if (dragging) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.background,
                     ) {
                         Row(Modifier.fillMaxWidth().height(70.dp).padding(start = 10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {

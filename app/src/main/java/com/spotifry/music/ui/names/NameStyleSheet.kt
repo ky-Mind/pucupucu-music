@@ -76,9 +76,9 @@ fun NameStyleSheet(
                 }
                 TextButton(onClose) { Text("Done") }
             }
-            Box(Modifier.fillMaxWidth().height(190.dp).clip(RoundedCornerShape(16.dp))) {
+            Box(Modifier.fillMaxWidth().height(190.dp).clip(RoundedCornerShape(4.dp))) {
                 backdrop()
-                Text("Preview", Modifier.align(Alignment.TopStart).padding(10.dp).background(Color.Black.copy(alpha = .45f), RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 2.dp), color = Color.White, fontSize = 11.sp)
+                Text("Preview", Modifier.align(Alignment.TopStart).padding(10.dp).background(Color.Black.copy(alpha = .45f), RoundedCornerShape(4.dp)).padding(horizontal = 8.dp, vertical = 2.dp), color = Color.White, fontSize = 11.sp)
                 Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp, start = 12.dp, end = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     StyledName(name, shown, shownLogo, Color.White, glow, 34.sp, fallback = look.style)
                     NameMeta(meta, Color.White)
@@ -111,8 +111,8 @@ private fun StyleGrid(name: String, chosen: NameStyle?, glow: Color, onStyle: (N
                     val on = s == chosen
                     Column(Modifier.weight(1f).clickable(role = Role.RadioButton, onClickLabel = s.label) { onStyle(s) }, horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(
-                            Modifier.fillMaxWidth().height(84.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF15181C))
-                                .then(if (on) Modifier.border(BorderStroke(2.dp, scheme.primary), RoundedCornerShape(12.dp)) else Modifier).padding(8.dp),
+                            Modifier.fillMaxWidth().height(84.dp).clip(RoundedCornerShape(4.dp)).background(Color(0xFF15181C))
+                                .then(if (on) Modifier.border(BorderStroke(2.dp, scheme.primary), RoundedCornerShape(4.dp)) else Modifier).padding(8.dp),
                             Alignment.Center,
                         ) { StyledName(name, Shown.Text(s), null, Color.White, glow, 22.sp) }
                         Text(s.label, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelLarge, color = if (on) scheme.primary else scheme.onSurface)
@@ -157,7 +157,7 @@ private fun LogoTab(look: NameLook, ownLogo: File?, official: OfficialChoice?, o
 @Composable
 private fun Choice(on: Boolean, title: String, sub: String, enabled: Boolean, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(enabled = enabled, role = Role.RadioButton, onClick = onClick).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp)).clickable(enabled = enabled, role = Role.RadioButton, onClick = onClick).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         RadioButton(on, null, enabled = enabled)
         Column(Modifier.padding(start = 8.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium, color = if (enabled) scheme.onSurface else scheme.onSurfaceVariant)

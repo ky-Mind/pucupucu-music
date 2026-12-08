@@ -163,7 +163,7 @@ fun SearchResults(
 /** A music video's wide picture with its length in the corner. */
 @Composable
 private fun VideoArt(s: Song) = Box(Modifier.size(92.dp, 52.dp)) {
-    CoverArt(s.id, s.thumbnailUrl, s.localThumbPath, Modifier.matchParentSize(), RoundedCornerShape(8.dp), large = false)
+    CoverArt(s.id, s.thumbnailUrl, s.localThumbPath, Modifier.matchParentSize(), RoundedCornerShape(4.dp), large = false)
     Text(
         clockText(s.durationSec * 1000), Modifier.align(Alignment.BottomEnd).padding(4.dp).clip(RoundedCornerShape(4.dp))
             .background(Color.Black.copy(alpha = .66f)).padding(horizontal = 5.dp, vertical = 1.dp),
@@ -180,7 +180,7 @@ internal fun PageRow(link: PageLink, actions: PageActions, modifier: Modifier = 
     Box(modifier) {
         SongRow(
             Song(link.url, link.name, by, 0, link.thumbnailUrl), false, { actions.open(link) }, if (artist) null else { { menu = true } },
-            leading = { Cover(link.url, link.thumbnailUrl, null, 52.dp, shape = if (artist) CircleShape else RoundedCornerShape(10.dp)) },
+            leading = { Cover(link.url, link.thumbnailUrl, null, 52.dp, shape = if (artist) CircleShape else RoundedCornerShape(4.dp)) },
         )
         Box(Modifier.align(Alignment.BottomEnd)) { PageMenu(menu, { menu = false }, link, actions, null) }
     }

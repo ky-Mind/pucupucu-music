@@ -33,10 +33,10 @@ fun UpdateCard(state: UpdateState, onUpdate: () -> Unit, onLater: () -> Unit, mo
     val context = LocalContext.current
     val size = { b: Long -> Formatter.formatShortFileSize(context, b) }
     Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(scheme.surface).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 12.dp),
+        modifier.fillMaxWidth().then(com.spotifry.music.ui.theme.PixelCard).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 12.dp),
         Arrangement.spacedBy(12.dp),
     ) {
-        Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(scheme.primary.copy(alpha = .16f)), Alignment.Center) {
+        Box(Modifier.size(40.dp).clip(RoundedCornerShape(4.dp)).background(scheme.primary.copy(alpha = .16f)), Alignment.Center) {
             Icon(Icons.Upload, null, Modifier.size(22.dp), tint = scheme.primary)
         }
         Column(Modifier.weight(1f)) {

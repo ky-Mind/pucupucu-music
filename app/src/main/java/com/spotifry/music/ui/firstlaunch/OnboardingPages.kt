@@ -200,7 +200,7 @@ private fun NameField(name: String, onName: (String) -> Unit, onContinue: () -> 
     var focused by remember { mutableStateOf(false) }
     // no focus and no keyboard until the field is tapped: the page opens whole, photo and question first
     val count = remember(name) { clusters(cutName(name)).size }
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(4.dp)
     BasicTextField(
         name, { onName(cutName(it.replace('\n', ' '))) },
         Modifier.fillMaxWidth().height(60.dp).clip(shape).background(scheme.surface).border(if (focused) 2.dp else 1.dp, if (focused) scheme.primary else scheme.outlineVariant, shape)

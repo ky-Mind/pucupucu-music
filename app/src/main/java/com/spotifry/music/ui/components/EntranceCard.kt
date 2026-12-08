@@ -34,7 +34,7 @@ fun WaveCard(hasUpper: Boolean, live: Boolean, upper: @Composable () -> Unit, lo
     val lowerTone = scheme.surfaceContainerHigh
     val upperH: Dp = if (hasUpper) ENTRANCE_UPPER else ALONE_STRIP
     Column(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(scheme.surface).drawBehind {
+        modifier.fillMaxWidth().then(com.spotifry.music.ui.theme.PixelCard).drawBehind {
             val line = wave(size, (upperH + 8.dp).toPx(), live, density)
             val fill = Path().apply { addPath(line); lineTo(size.width, size.height); lineTo(0f, size.height); close() }
             drawPath(fill, lowerTone)

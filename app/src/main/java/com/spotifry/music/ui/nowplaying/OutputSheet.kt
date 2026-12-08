@@ -96,7 +96,7 @@ private fun OutputCard(icon: ImageVector, title: String, detail: String, on: Boo
     val scheme = MaterialTheme.colorScheme
     fun mix(a: Float) = scheme.onSurface.copy(alpha = a).compositeOver(scheme.surface)
     Row(
-        Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp).fillMaxWidth().defaultMinSize(minHeight = 76.dp).clip(RoundedCornerShape(22.dp))
+        Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp).fillMaxWidth().defaultMinSize(minHeight = 76.dp).clip(RoundedCornerShape(4.dp))
             .background(mix(if (on) .13f else .06f)).let { if (onClick != null) it.clickable(onClick = onClick) else it }
             .padding(horizontal = 16.dp, vertical = 14.dp),
         Arrangement.spacedBy(14.dp), Alignment.CenterVertically,

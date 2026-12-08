@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 fun ErrorRow(title: String, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
         modifier.fillMaxWidth().padding(vertical = 6.dp),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(4.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
     ) {

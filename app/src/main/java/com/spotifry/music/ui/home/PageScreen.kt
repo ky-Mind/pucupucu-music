@@ -128,7 +128,7 @@ fun PageScreen(
                 }
             }
             Row(Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp), Arrangement.spacedBy(16.dp), Alignment.Bottom) {
-                Cover(link.url, p?.thumbnailUrl ?: link.thumbnailUrl, null, 132.dp, shape = RoundedCornerShape(14.dp))
+                Cover(link.url, p?.thumbnailUrl ?: link.thumbnailUrl, null, 132.dp, shape = RoundedCornerShape(4.dp))
                 Column {
                     Text(p?.name ?: link.name, style = MaterialTheme.typography.headlineLarge, maxLines = 3, overflow = TextOverflow.Ellipsis)
                     Text(pageLine(link, p), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -168,7 +168,7 @@ fun PageScreen(
 /** Save as playlist (albums and playlists only; [songs] null loads them first) and Share. */
 @Composable
 fun PageMenu(open: Boolean, onDismiss: () -> Unit, link: PageLink, actions: PageActions, songs: List<Song>?) {
-    DropdownMenu(open, onDismiss, shape = RoundedCornerShape(16.dp)) {
+    DropdownMenu(open, onDismiss, shape = RoundedCornerShape(4.dp)) {
         if (link.type != SearchType.ARTISTS) DropdownMenuItem(
             text = { Text("Save as playlist") }, leadingIcon = { Icon(Icons.Plus, null) },
             onClick = { onDismiss(); actions.save(link, songs) },

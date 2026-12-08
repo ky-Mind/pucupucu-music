@@ -32,7 +32,7 @@ import dev.chrisbanes.haze.HazeState
 @Composable
 fun MiniPlayer(state: PlayerUiState, position: () -> Long, haze: HazeState, onToggle: () -> Unit, onNext: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val song = state.current ?: return
-    val shape = RoundedCornerShape(28.dp)
+    val shape = RoundedCornerShape(4.dp)
     Box(modifier.fillMaxWidth().height(com.spotifry.music.ui.FadeBarSpec.MINI).glass(haze, shape).clickable(onClickLabel = "Open player", onClick = onOpen)) {
         Row(Modifier.padding(start = 7.dp, end = 4.dp).height(com.spotifry.music.ui.FadeBarSpec.MINI), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             Cover(song.id, song.thumbnailUrl, song.localThumbPath, 42.dp, radius = 21.dp, label = song.title)

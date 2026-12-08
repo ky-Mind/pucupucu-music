@@ -166,7 +166,7 @@ internal fun LazyListScope.moodTiles(moods: List<Mood>, onOpen: (Mood) -> Unit) 
 @Composable
 internal fun MoodTile(mood: Mood, onOpen: (Mood) -> Unit, modifier: Modifier = Modifier) {
     Box(
-        modifier.fillMaxHeight().heightIn(min = 96.dp).clip(RoundedCornerShape(16.dp)).background(mood.color).drawBehind { moodArt(mood.art) }
+        modifier.fillMaxHeight().heightIn(min = 96.dp).clip(RoundedCornerShape(4.dp)).background(mood.color).drawBehind { moodArt(mood.art) }
             .clickable(role = Role.Button) { onOpen(mood) }.padding(12.dp),
         Alignment.BottomStart,
     ) {

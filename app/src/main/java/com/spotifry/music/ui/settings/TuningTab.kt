@@ -60,7 +60,7 @@ internal fun TuningTab(settings: Settings) {
     Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
         Text("Back to how the music was recorded.", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
         Text(
-            "Reset", Modifier.alpha(if (t.neutral) .4f else 1f).clip(RoundedCornerShape(12.dp)).clickable(enabled = !t.neutral, role = Role.Button) { settings.setTune(FineTuneSetting()) }.padding(horizontal = 10.dp, vertical = 10.dp),
+            "Reset", Modifier.alpha(if (t.neutral) .4f else 1f).clip(RoundedCornerShape(4.dp)).clickable(enabled = !t.neutral, role = Role.Button) { settings.setTune(FineTuneSetting()) }.padding(horizontal = 10.dp, vertical = 10.dp),
             style = MaterialTheme.typography.labelLarge, color = scheme.onSurface,
         )
     }

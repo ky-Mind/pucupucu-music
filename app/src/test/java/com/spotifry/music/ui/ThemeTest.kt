@@ -9,7 +9,7 @@ import org.junit.Test
 class ThemeTest {
     @Test fun darkIsDefaultPalette() {
         assertEquals(Color(0xFF0C0D10), darkColors.background)
-        assertEquals(Color(0xFFF4F5F7), lightColors.background)
+        assertEquals(Color(0xFFE9EBE4), lightColors.background)
         assertEquals(Color(0xFF8DBF6A), darkColors.primary)
         assertEquals(Color(0xFFFFFFFF), lightColors.onPrimary)
     }

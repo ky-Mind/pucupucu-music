@@ -14,7 +14,7 @@ data class Accent(val dark: Color, val light: Color) {
 
 /** Ready colours, each with shades checked by hand; plus the wallpaper's colour and the user's own. */
 enum class AccentChoice(val label: String, val accent: Accent?) {
-    EMBER("Ember orange", Accent(Ember, EmberDeep)),
+    EMBER("Pucupucu leaf", Accent(Ember, EmberDeep)),
     BLUE("Blue", Accent(Color(0xFF5B95FF), Color(0xFF1F5FD6))),
     GOLDEN("Golden", Accent(Color(0xFFF5B03D), Color(0xFF9A5800))),
     CHILI("Chili red", Accent(Color(0xFFFF6A55), Color(0xFFC42B1C))),

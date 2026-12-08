@@ -141,7 +141,7 @@ internal fun pieces(whole: Rect, real: List<Rect>, k: Float): List<Rect> {
 private val BAR_X = floatArrayOf(42.49f, 52f, 61.51f, 71.01f, 80.52f)
 private val BAR_H = floatArrayOf(47.96f, 36.98f, 26f, 15.02f, 7f)
 /** One grid unit on the 240 dp icon. */
-private val UNIT = (240f / 108f).dp
+private val UNIT = (288f / 108f).dp
 private val SplashBg = Color(0xFF0C0D10)
 
 private fun upright(i: Int, c: Offset, u: Float) = Rect(c.x + (BAR_X[i] - 54f - 3.5f) * u, c.y - BAR_H[i] / 2 * u, c.x + (BAR_X[i] - 54f + 3.5f) * u, c.y + BAR_H[i] / 2 * u)
@@ -208,7 +208,7 @@ private fun SplashOverlay(start: SplashStart, page: () -> SplashPage?, onDone: (
             withTimeoutOrNull(SplashTime.CAP_MS) {
                 clock.animateTo(SplashTime.FLY0, tween(SplashTime.FLY0.toInt(), easing = LinearEasing))
                 val rects = SplashTargets.rects.toMap()
-                val at = page().takeIf { fliesTo(it, rects.keys) }
+                val at: SplashPage? = null // Pucupucu Music: the pixel curtain, no flying bars
                 fun measure(text: androidx.compose.ui.text.AnnotatedString, style: TextStyle, width: Float) =
                     measurer.measure(text, style, constraints = Constraints(maxWidth = width.toInt().coerceAtLeast(1)))
                 val grey = scheme.onSurface.copy(alpha = .1f).compositeOver(scheme.background)
@@ -244,9 +244,7 @@ private fun SplashOverlay(start: SplashStart, page: () -> SplashPage?, onDone: (
 private fun DrawScope.splash(t: Float, plan: Plan?, c: Offset, rects: Map<String, Rect>) {
     val u = UNIT.toPx()
     if (plan == null || !plan.flies) {
-        val k = if (plan == null) 0f else fallback(t)
-        drawRect(SplashBg, alpha = 1f - k)
-        scale(1f - .15f * k, c) { logo(t, c, u, 1f - k) }
+        pixelCurtain(t, if (plan == null) 0f else fallback(t), c, u)
         return
     }
     val page = plan.page!!
@@ -324,4 +322,51 @@ private fun DrawScope.targets(plan: Plan, rects: Map<String, Rect>): List<Target
         }
         null -> List(5) { null }
     }
+}
+
+// ---- Pucupucu Music: the sky band and the pixel note, as ic_launcher_background/foreground.xml draw them ----
+
+private val Sky = Color(0xFFAAB6C6)
+private val Cloud = Color(0xFFEEF1F4)
+private val Leaf = Color(0xFF5C8A45)
+private val LeafDark = Color(0xFF3D6436)
+private val NoteColors = mapOf('K' to Color(0xFF1E2023), 'G' to Leaf, 'L' to Color(0xFFA9C98F), 'H' to Color(0xFFD9756A), 'W' to Color.White)
+private val NOTE = listOf(
+    "......KKKKKKKK..", "......KLLGGGGK..", "......KLGGGGGK..", "......KGKKKKGK..",
+    "......KGK..KGK..", "......KGK..KGK..", "......KGK..KGK..", "......KGK..KGK..",
+    "......KGK..KGK..", "..KKKKKGK.KKGK..", ".KLGGGGGKKLGGGK.", "KLGGGGGGKLGGGGGK",
+    "KGGGGGGGKGGGGGGK", "KGGGGGGGKKGGGGK.", ".KGGGGGK..KKKK..", "..KKKKK.........",
+)
+private val HEART = listOf(".HH.HH.", "HWHHHHH", "HHHHHHH", ".HHHHH.", "..HHH..", "...H...")
+private const val PX = 3.6f
+
+private fun DrawScope.pixels(grid: List<String>, ox: Float, oy: Float, u: Float, alpha: Float) {
+    val s = PX * u
+    grid.forEachIndexed { y, row -> row.forEachIndexed { x, ch -> NoteColors[ch]?.let { drawRect(it, Offset(ox + x * s, oy + y * s), androidx.compose.ui.geometry.Size(s + .5f, s + .5f), alpha) } } }
+}
+
+/** The note on the sky; after [k] goes past 0 the sky lifts like a curtain, its pixel tree line on the edge, and the page shows. */
+private fun DrawScope.pixelCurtain(t: Float, k: Float, c: Offset, u: Float) {
+    val bottom = size.height * (1f - Standard.transform(k))
+    if (bottom <= 0f) return
+    drawRect(Sky, Offset.Zero, size.copy(height = bottom))
+    val step = 4f * u
+    // clouds drift a little to the right
+    val drift = t / 40f * u
+    drawRect(Cloud, Offset(size.width * .12f + drift, bottom * .18f), androidx.compose.ui.geometry.Size(18 * u, 4 * u))
+    drawRect(Cloud, Offset(size.width * .12f + 4 * u + drift, bottom * .18f - 4 * u), androidx.compose.ui.geometry.Size(10 * u, 4 * u))
+    drawRect(Cloud, Offset(size.width * .66f + drift, bottom * .3f), androidx.compose.ui.geometry.Size(18 * u, 4 * u))
+    drawRect(Cloud, Offset(size.width * .66f + 4 * u + drift, bottom * .3f - 4 * u), androidx.compose.ui.geometry.Size(10 * u, 4 * u))
+    // the tree line on the curtain's bottom edge
+    drawRect(LeafDark, Offset(0f, bottom - 3 * step), size.copy(height = 3 * step))
+    var x = 0f
+    while (x < size.width) { drawRect(LeafDark, Offset(x, bottom - 4.5f * step), androidx.compose.ui.geometry.Size(2 * step, 1.5f * step)); x += 3 * step }
+    drawRect(Leaf, Offset(0f, bottom - 2.5f * step), size.copy(height = step))
+    // the note hops once, then rides up with the curtain
+    val hop = kotlin.math.sin(prog(t, 120f, 460f) * Math.PI).toFloat() * 6f * u
+    val s = PX * u
+    val ox = c.x - 8 * s - 4 * u
+    val oy = c.y - 8 * s + 2 * u - hop - (size.height - bottom)
+    pixels(NOTE, ox, oy, u, 1f)
+    pixels(HEART, ox + 13 * s, oy - 6.2f * s - hop * .5f, u, 1f)
 }

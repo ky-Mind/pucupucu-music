@@ -294,7 +294,7 @@ private fun TopSong(top: com.spotifry.music.data.TopSong, calm: Boolean) {
     // starts once its row has risen in
     val plays = countUp(top.plays, calm, 700)
     val ring = if (calm) null else rememberInfiniteTransition("rings").animateFloat(0f, 1f, infiniteRepeatable(tween(3200, easing = LinearEasing), RepeatMode.Restart), "ring")
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(4.dp)
     // the rings are drawn behind the whole card, centred on the cover, so they pass under the headline, not over it
     var card by remember { mutableStateOf<LayoutCoordinates?>(null) }
     var cover by remember { mutableStateOf<LayoutCoordinates?>(null) }

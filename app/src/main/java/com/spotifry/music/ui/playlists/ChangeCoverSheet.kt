@@ -122,7 +122,7 @@ fun SongCoverPicker(songs: List<SongEntity>, onPick: (SongEntity) -> Unit, onBac
         ) {
             items(songs, key = { it.id }) { s ->
                 val on = s.id == chosen
-                Box(Modifier.aspectRatio(1f).clip(RoundedCornerShape(12.dp)).clickable { chosen = s.id }.then(if (on) Modifier.border(3.dp, scheme.primary, RoundedCornerShape(12.dp)) else Modifier)) {
+                Box(Modifier.aspectRatio(1f).clip(RoundedCornerShape(4.dp)).clickable { chosen = s.id }.then(if (on) Modifier.border(3.dp, scheme.primary, RoundedCornerShape(4.dp)) else Modifier)) {
                     CoverArt(s.id, s.thumbnailUrl, s.thumbPath, Modifier.fillMaxSize(), large = false)
                     if (on) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(24.dp).clip(CircleShape).background(scheme.primary), Alignment.Center) {
                         Icon(Icons.Check, null, Modifier.size(16.dp), tint = scheme.onPrimary)
@@ -174,7 +174,7 @@ fun CropScreen(picture: Bitmap, onDone: (Bitmap) -> Unit, onCancel: () -> Unit, 
                         val tl = Offset((size.width - side) / 2f, (size.height - side) / 2f)
                         drawRoundRect(Color.Black, tl, Size(side, side), CornerRadius(with(density) { 14.dp.toPx() }), blendMode = BlendMode.Clear)
                     }
-                    Box(Modifier.requiredSize(with(density) { side.toDp() }).border(2.dp, Color.White.copy(alpha = .8f), RoundedCornerShape(14.dp)))
+                    Box(Modifier.requiredSize(with(density) { side.toDp() }).border(2.dp, Color.White.copy(alpha = .8f), RoundedCornerShape(4.dp)))
                 }
                 // the window's place on the picture, from how far it was dragged
                 val keep = {

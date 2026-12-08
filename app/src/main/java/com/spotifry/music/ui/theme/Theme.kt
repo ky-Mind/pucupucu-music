@@ -1,5 +1,11 @@
 package com.spotifry.music.ui.theme
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.composed
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -33,7 +39,7 @@ fun MusicTheme(mode: ThemeMode = ThemeMode.PHONE, accent: Accent = AccentChoice.
         }
     }
     CompositionLocalProvider(LocalDark provides dark, LocalAccent provides accent) {
-        MaterialTheme(colorScheme = if (dark) darkColors(accent, black) else lightColors(accent), typography = MusicTypography, content = content)
+        MaterialTheme(colorScheme = if (dark) darkColors(accent, black) else lightColors(accent), typography = MusicTypography, shapes = PixelShapes, content = content)
     }
 }
 
@@ -74,8 +80,32 @@ fun AlwaysDark(background: Color, systemBars: Boolean = true, content: @Composab
     CompositionLocalProvider(LocalDark provides true) {
         val colors = darkColors(LocalAccent.current).copy(background = background, surface = background)
         // the text colour comes from around it, and in light mode that is dark: plain text here would be dark on dark
-        MaterialTheme(colorScheme = colors, typography = MusicTypography) {
+        MaterialTheme(colorScheme = colors, typography = MusicTypography, shapes = PixelShapes) {
             CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides colors.onBackground, content = content)
         }
     }
+}
+
+/** Pucupucu's square, pixel-like corners. */
+val PixelShapes = androidx.compose.material3.Shapes(
+    extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(2.dp),
+    small = androidx.compose.foundation.shape.RoundedCornerShape(2.dp),
+    medium = androidx.compose.foundation.shape.RoundedCornerShape(3.dp),
+    large = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
+    extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
+)
+
+/** Pucupucu's card: a 2 dp ink outline and a hard 3 dp ink shadow down and to the right, square corners. */
+val PixelCard: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier.composed {
+    val ink = MaterialTheme.colorScheme.outline
+    val surface = MaterialTheme.colorScheme.surface
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(2.dp)
+    androidx.compose.ui.Modifier
+        .drawBehind {
+            val o = 3.dp.toPx()
+            drawRect(ink, androidx.compose.ui.geometry.Offset(o, o), size)
+        }
+        .border(2.dp, ink, shape)
+        .clip(shape)
+        .background(surface)
 }

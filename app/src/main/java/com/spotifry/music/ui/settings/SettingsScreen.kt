@@ -99,8 +99,8 @@ private fun UpdateBanner(updates: com.spotifry.music.data.Updates) {
     } ?: return
     val scheme = MaterialTheme.colorScheme
     Row(
-        Modifier.padding(horizontal = 12.dp, vertical = 6.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(scheme.primary.copy(alpha = .12f))
-            .border(1.dp, scheme.primary.copy(alpha = .4f), RoundedCornerShape(18.dp)).padding(horizontal = 16.dp, vertical = 14.dp),
+        Modifier.padding(horizontal = 12.dp, vertical = 6.dp).fillMaxWidth().clip(RoundedCornerShape(4.dp)).background(scheme.primary.copy(alpha = .12f))
+            .border(1.dp, scheme.primary.copy(alpha = .4f), RoundedCornerShape(4.dp)).padding(horizontal = 16.dp, vertical = 14.dp),
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
@@ -116,7 +116,7 @@ private fun UpdateBanner(updates: com.spotifry.music.data.Updates) {
 internal fun NavRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, summary: String, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-        Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(scheme.surfaceContainerHigh), Alignment.Center) {
+        Box(Modifier.size(40.dp).clip(RoundedCornerShape(4.dp)).background(scheme.surfaceContainerHigh), Alignment.Center) {
             androidx.compose.material3.Icon(icon, null, Modifier.size(22.dp), tint = scheme.onSurface)
         }
         Column(Modifier.weight(1f)) {
@@ -132,7 +132,7 @@ internal fun NavRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title
 internal fun Group(title: String, content: @Composable () -> Unit) {
     if (title.isNotEmpty()) Text(title, Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 8.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     else androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 12.dp))
-    Column(Modifier.padding(horizontal = 12.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface)) {
+    Column(Modifier.padding(horizontal = 12.dp).fillMaxWidth().then(com.spotifry.music.ui.theme.PixelCard)) {
         content()
     }
 }

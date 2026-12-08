@@ -104,7 +104,7 @@ internal fun RestoreCard(left: Int, status: RestoreStatus, onDownload: (wifiOnly
         is RestoreStatus.Failed -> "${status.count} ${if (status.count == 1) "song" else "songs"} didn't download" to "Check your connection, then try again."
         RestoreStatus.Idle -> "$songs ${if (left == 1) "was" else "were"} saved on your old phone" to "Their music files didn't come with the backup."
     }
-    Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 12.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(scheme.surface).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 8.dp)) {
+    Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 12.dp).fillMaxWidth().then(com.spotifry.music.ui.theme.PixelCard).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 8.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold))
         Text(body, Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
         if (status == RestoreStatus.Running) {
@@ -183,10 +183,10 @@ private fun Empty(filter: SavedFilter, phoneAllowed: Boolean, onFindSong: () -> 
 private fun AskCard(onAllow: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Column(
-        Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp).fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(scheme.surface).padding(horizontal = 20.dp, vertical = 22.dp),
+        Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp).fillMaxWidth().then(com.spotifry.music.ui.theme.PixelCard).padding(horizontal = 20.dp, vertical = 22.dp),
         Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(scheme.surfaceContainerHigh), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(56.dp).clip(RoundedCornerShape(4.dp)).background(scheme.surfaceContainerHigh), contentAlignment = Alignment.Center) {
             Icon(Icons.Note, null, Modifier.size(28.dp), tint = scheme.primary)
         }
         Text("Play the music on your phone", Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)

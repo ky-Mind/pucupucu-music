@@ -159,7 +159,7 @@ internal fun SpotifriedGate(year: Int, onClick: () -> Unit, modifier: Modifier =
         val deep = lerp(accent, Color.Black, .3f)
         val grain = ImageBitmap.imageResource(R.drawable.grain)
         BoxWithConstraints(
-            modifier.fillMaxWidth().graphicsLayer { scaleX = give; scaleY = give }.clip(RoundedCornerShape(24.dp)).background(StoryBlack)
+            modifier.fillMaxWidth().graphicsLayer { scaleX = give; scaleY = give }.clip(RoundedCornerShape(4.dp)).background(StoryBlack)
                 .heightIn(min = 48.dp).clickable(source, indication = null, role = Role.Button, onClick = onClick)
                 .semantics { contentDescription = "Spotifried $year, reveal my year" },
         ) {

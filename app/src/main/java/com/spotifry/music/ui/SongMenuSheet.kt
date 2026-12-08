@@ -195,7 +195,7 @@ fun QueueList(
                 ) {
                     val lift by animateDpAsState(if (dragging) 8.dp else 0.dp, label = "lift")
                     val moving = dragging || swipe.dismissDirection != SwipeToDismissBoxValue.Settled
-                    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), shadowElevation = lift, color = if (moving) rowColor else Color.Transparent) {
+                    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(4.dp), shadowElevation = lift, color = if (moving) rowColor else Color.Transparent) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             // positions count from the playing song: 1 is next
                             if (onMove != null) IconButton(
@@ -227,7 +227,7 @@ fun QueueList(
 private fun RemoveBackground(direction: SwipeToDismissBoxValue) {
     // nothing at rest: the rows sit on the page's own colour
     Box(
-        Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp)).let { if (direction != SwipeToDismissBoxValue.Settled) it.background(MaterialTheme.colorScheme.errorContainer) else it }.padding(horizontal = 20.dp),
+        Modifier.fillMaxSize().clip(RoundedCornerShape(4.dp)).let { if (direction != SwipeToDismissBoxValue.Settled) it.background(MaterialTheme.colorScheme.errorContainer) else it }.padding(horizontal = 20.dp),
         if (direction == SwipeToDismissBoxValue.StartToEnd) Alignment.CenterStart else Alignment.CenterEnd,
     ) { if (direction != SwipeToDismissBoxValue.Settled) Icon(Icons.Trash, "Remove from queue", tint = MaterialTheme.colorScheme.onErrorContainer) }
 }
@@ -400,6 +400,6 @@ private fun TrimKnob(ms: Long, length: Long, widthPx: Float, label: String, colo
             .semantics { contentDescription = "$label handle" },
         Alignment.Center,
     ) {
-        Box(Modifier.size(14.dp, 32.dp).clip(RoundedCornerShape(7.dp)).background(color))
+        Box(Modifier.size(14.dp, 32.dp).clip(RoundedCornerShape(4.dp)).background(color))
     }
 }

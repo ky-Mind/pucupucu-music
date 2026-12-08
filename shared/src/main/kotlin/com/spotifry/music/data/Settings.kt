@@ -17,7 +17,7 @@ const val FIRST_LAUNCH_SEEN = "first_launch_seen"
 class Settings(private val prefs: Prefs) {
     private val _dataSaver = MutableStateFlow(prefs.getBoolean(DATA_SAVER, false))
     private val _saveLow = MutableStateFlow(prefs.getBoolean(SAVE_LOW, false))
-    private val _theme = MutableStateFlow(runCatching { ThemeMode.valueOf(prefs.getString(THEME, null)!!) }.getOrDefault(ThemeMode.PHONE))
+    private val _theme = MutableStateFlow(runCatching { ThemeMode.valueOf(prefs.getString(THEME, null)!!) }.getOrDefault(ThemeMode.LIGHT))
 
     /** Lowest quality while on mobile data; Wi-Fi always plays high. */
     val dataSaver: StateFlow<Boolean> = _dataSaver

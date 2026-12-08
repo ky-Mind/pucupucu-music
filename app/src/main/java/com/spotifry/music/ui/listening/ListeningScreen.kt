@@ -270,7 +270,7 @@ internal fun ListeningContent(
             stats.first?.let { f ->
                 SectionTitle("It started here")
                 val song = f.toSong()
-                Row(Modifier.padding(horizontal = 20.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface).padding(12.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+                Row(Modifier.padding(horizontal = 20.dp).fillMaxWidth().then(com.spotifry.music.ui.theme.PixelCard).padding(12.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
                     Cover(f.id, f.thumbnailUrl, f.thumbPath, 72.dp, radius = 12.dp)
                     Column(Modifier.weight(1f)) {
                         Text(f.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -317,7 +317,7 @@ private fun PeriodTab(p: Period, on: Boolean, modifier: Modifier, onClick: () ->
     val scheme = MaterialTheme.colorScheme
     val ink = if (on) scheme.onPrimary else scheme.onSurface
     Column(
-        modifier.heightIn(min = 60.dp).clip(RoundedCornerShape(16.dp)).background(if (on) scheme.primary else scheme.surface)
+        modifier.heightIn(min = 60.dp).clip(RoundedCornerShape(4.dp)).background(if (on) scheme.primary else scheme.surface)
             .selectable(on, role = Role.RadioButton, onClick = onClick).padding(horizontal = 10.dp, vertical = 8.dp),
         Arrangement.Center,
     ) {
@@ -359,7 +359,7 @@ private fun Tally(p: Period) {
 private fun NumberOne(t: TopSong, onPlay: () -> Unit) {
     val now = LocalNowPlaying.current
     val current = now != null && now.id == t.song.id
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(4.dp)
     val hot = LocalAccent.current.dark
     Box(
         Modifier.padding(horizontal = 20.dp).fillMaxWidth().aspectRatio(1f).clip(shape)
@@ -369,7 +369,7 @@ private fun NumberOne(t: TopSong, onPlay: () -> Unit) {
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.38f to Color.Transparent, .84f to Color(0xE608090C))))
         Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = 16.dp), Arrangement.spacedBy(12.dp), Alignment.Bottom) {
             Column(Modifier.weight(1f)) {
-                Text("Your no. 1", Modifier.clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = .18f)).padding(horizontal = 10.dp, vertical = 4.dp), style = MaterialTheme.typography.labelMedium, color = Color.White)
+                Text("Your no. 1", Modifier.clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = .18f)).padding(horizontal = 10.dp, vertical = 4.dp), style = MaterialTheme.typography.labelMedium, color = Color.White)
                 Text(t.song.title, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.headlineMedium, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(t.song.artist, style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text("${count(t.plays)} ${if (t.plays == 1) "play" else "plays"} · ${longDuration(t.minutes)}", style = MaterialTheme.typography.bodyMedium, color = Color.White)

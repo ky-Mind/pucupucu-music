@@ -197,7 +197,7 @@ class Updates(
 
     private fun fetchApk(r: Release): File {
         val dir = File(context.cacheDir, "updates").apply { deleteRecursively(); mkdirs() }
-        val file = File(dir, "spotifry-${r.version}.apk")
+        val file = File(dir, "pucupucu-music-${r.version}.apk")
         client.newCall(Request.Builder().url(r.apkUrl).header("User-Agent", "Pucupucu Music/$currentVersion").build()).execute().use { resp ->
             check(resp.isSuccessful) { "download failed: ${resp.code}" }
             val body = resp.body!!

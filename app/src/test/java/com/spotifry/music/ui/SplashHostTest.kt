@@ -109,8 +109,8 @@ class SplashHostTest {
                 val v = view!!
                 val shot = android.graphics.Bitmap.createBitmap(v.width, v.height, android.graphics.Bitmap.Config.ARGB_8888)
                 compose.runOnUiThread { v.draw(android.graphics.Canvas(shot)) }
-                // the logo is drawn where the system splash had it: a white bar crosses the centre
-                if (t == 100L) assertEquals(android.graphics.Color.WHITE, shot.getPixel(v.width / 2, v.height / 2))
+                // the pixel curtain is drawn where the system splash had it: Pucupucu sky at the centre
+                if (t == 100L) assertEquals(0xFFAAB6C6.toInt(), shot.getPixel(v.width / 2, v.height / 2))
             }
         }
         assertTrue(SplashTargets.rects.keys.toString(), SplashTargets.rects.keys.containsAll(listOf("welcome", "fresh", "record")))

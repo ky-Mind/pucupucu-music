@@ -28,7 +28,7 @@ private fun text(size: Int, line: Int, w: FontWeight = FontWeight.Normal) =
 val MusicTypography = Typography(
     displayLarge = bold(57, 60), displayMedium = bold(44, 48), displaySmall = bold(34, 40),
     headlineLarge = bold(30, 34), headlineMedium = bold(28, 32), headlineSmall = bold(21, 26),
-    titleLarge = text(20, 26), titleMedium = text(16, 22, FontWeight.SemiBold), titleSmall = text(15, 20, FontWeight.SemiBold),
+    titleLarge = text(20, 26), titleMedium = bold(17, 22), titleSmall = bold(15, 20),
     bodyLarge = text(16, 22), bodyMedium = text(14, 20), bodySmall = text(13, 18),
-    labelLarge = text(15, 20, FontWeight.SemiBold), labelMedium = text(12, 16, FontWeight.Medium), labelSmall = text(11, 16, FontWeight.Medium),
+    labelLarge = bold(15, 20), labelMedium = text(12, 16, FontWeight.Medium), labelSmall = text(11, 16, FontWeight.Medium),
 )

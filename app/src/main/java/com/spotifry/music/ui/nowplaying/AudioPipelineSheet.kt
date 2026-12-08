@@ -113,7 +113,7 @@ private fun PipelineRowItem(row: PipelineRow) {
         }
     }
     if (open && row.note != null) Text(
-        row.note, Modifier.padding(start = 56.dp, top = 6.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 12.dp, vertical = 9.dp),
+        row.note, Modifier.padding(start = 56.dp, top = 6.dp).fillMaxWidth().clip(RoundedCornerShape(4.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 12.dp, vertical = 9.dp),
         fontSize = 13.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }

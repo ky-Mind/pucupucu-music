@@ -63,14 +63,14 @@ fun LoadingShapes(modifier: Modifier = Modifier, content: @Composable ColumnScop
 
 /** One grey shape. */
 @Composable
-fun LoadingBox(modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape(10.dp)) =
+fun LoadingBox(modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape(4.dp)) =
     Box(modifier.background(MaterialTheme.colorScheme.onSurface.copy(alpha = .1f), shape))
 
 /** A song row: the same height as the real one, with [width] by [height] where its cover or track number goes. */
 @Composable
 fun LoadingRow(modifier: Modifier = Modifier, width: Dp = 52.dp, height: Dp = 52.dp, round: Boolean = false) {
     Row(modifier.testTag("loading_row").fillMaxWidth().defaultMinSize(minHeight = 70.dp).padding(vertical = 9.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-        LoadingBox(Modifier.size(width, height), if (round) CircleShape else RoundedCornerShape(10.dp))
+        LoadingBox(Modifier.size(width, height), if (round) CircleShape else RoundedCornerShape(4.dp))
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             LoadingBox(Modifier.size(150.dp, 14.dp), RoundedCornerShape(3.dp))
             LoadingBox(Modifier.size(90.dp, 11.dp), RoundedCornerShape(3.dp))
@@ -89,7 +89,7 @@ fun CardRowShape(size: Dp, gapAboveTitle: Dp, modifier: Modifier = Modifier, tit
         ) {
             items(3) {
                 Column(Modifier.width(size)) {
-                    LoadingBox(Modifier.size(size).splashTarget(splashKey?.plus(it)), RoundedCornerShape(14.dp))
+                    LoadingBox(Modifier.size(size).splashTarget(splashKey?.plus(it)), RoundedCornerShape(4.dp))
                     Box(Modifier.padding(top = gapAboveTitle).height(20.dp), Alignment.CenterStart) { LoadingBox(Modifier.size(100.dp, 12.dp), RoundedCornerShape(3.dp)) }
                     Box(Modifier.height(16.dp), Alignment.CenterStart) { LoadingBox(Modifier.size(70.dp, 10.dp), RoundedCornerShape(3.dp)) }
                 }

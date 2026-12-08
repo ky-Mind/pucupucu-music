@@ -87,7 +87,7 @@ private fun LinkStep(error: String?, onImport: (String) -> Unit, onShared: (com.
     OutlinedTextField(
         link, { link = it }, Modifier.fillMaxWidth().padding(top = 18.dp), singleLine = true,
         placeholder = { Text("Spotify or YouTube link") }, leadingIcon = { Icon(Icons.Link, null) },
-        isError = err != null, shape = RoundedCornerShape(16.dp),
+        isError = err != null, shape = RoundedCornerShape(4.dp),
         supportingText = { Text(err ?: "Public playlists only.") },
     )
     val scheme = MaterialTheme.colorScheme

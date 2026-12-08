@@ -135,7 +135,7 @@ private fun Option(icon: ImageVector, title: String, body: String, modifier: Mod
         modifier.fillMaxWidth().clickable(enabled, onClick = onClick).alpha(if (enabled) 1f else .5f).padding(horizontal = 24.dp, vertical = 14.dp),
         Arrangement.spacedBy(16.dp),
     ) {
-        Box(Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(scheme.surfaceContainerHigh), Alignment.Center) { Icon(icon, null, tint = scheme.primary) }
+        Box(Modifier.size(44.dp).clip(RoundedCornerShape(4.dp)).background(scheme.surfaceContainerHigh), Alignment.Center) { Icon(icon, null, tint = scheme.primary) }
         Column {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Text(body, Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
@@ -146,7 +146,7 @@ private fun Option(icon: ImageVector, title: String, body: String, modifier: Mod
 /** The text that will be sent, in a grey box. */
 @Composable
 private fun Message(text: String, maxLines: Int = Int.MAX_VALUE) = Text(
-    text, Modifier.padding(horizontal = 24.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 14.dp, vertical = 12.dp),
+    text, Modifier.padding(horizontal = 24.dp).fillMaxWidth().clip(RoundedCornerShape(4.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 14.dp, vertical = 12.dp),
     style = MaterialTheme.typography.bodySmall, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
 )
 
@@ -213,8 +213,8 @@ fun MakePicturePage(target: ShareTarget, lyricsSource: LyricsSource, isPlaying: 
             Box(Modifier.weight(1f).fillMaxWidth().padding(top = 2.dp, bottom = 14.dp), Alignment.Center) {
                 val ratio = if (story) 9f / 16 else 1f
                 val img = card
-                if (img != null) Image(img.asImageBitmap(), "Picture preview", Modifier.aspectRatio(ratio).clip(RoundedCornerShape(12.dp)), contentScale = ContentScale.Fit)
-                else Box(Modifier.aspectRatio(ratio).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh))
+                if (img != null) Image(img.asImageBitmap(), "Picture preview", Modifier.aspectRatio(ratio).clip(RoundedCornerShape(4.dp)), contentScale = ContentScale.Fit)
+                else Box(Modifier.aspectRatio(ratio).clip(RoundedCornerShape(4.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh))
             }
             if (!target.playlist) Segments(listOf("Story", "Square"), if (story) 0 else 1, Modifier.fillMaxWidth(), fill = true) { story = it == 0 }
             Label("Background")
@@ -225,7 +225,7 @@ fun MakePicturePage(target: ShareTarget, lyricsSource: LyricsSource, isPlaying: 
                     Column(Modifier.weight(1f).clickable { bg = b }, horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(
                             Modifier.fillMaxWidth().height(40.dp)
-                                .border(2.dp, if (on) MaterialTheme.colorScheme.primary else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(12.dp))
+                                .border(2.dp, if (on) MaterialTheme.colorScheme.primary else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(4.dp))
                                 .padding(if (on) 4.dp else 0.dp).clip(RoundedCornerShape(if (on) 8.dp else 12.dp))
                                 .background(Brush.verticalGradient(listOf(ink.top, ink.bottom))),
                         )
@@ -240,7 +240,7 @@ fun MakePicturePage(target: ShareTarget, lyricsSource: LyricsSource, isPlaying: 
             if (!lines.isNullOrEmpty()) {
                 Label("Lyric line")
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface).clickable { picking = true }.padding(horizontal = 14.dp, vertical = 12.dp),
+                    Modifier.fillMaxWidth().then(com.spotifry.music.ui.theme.PixelCard).clickable { picking = true }.padding(horizontal = 14.dp, vertical = 12.dp),
                     Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
                 ) {
                     Icon(Icons.Edit, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -270,7 +270,7 @@ private fun PickLinePage(lines: List<String>, picked: String?, onPick: (String?)
         items(listOf<String?>(null) + lines) { l ->
             val on = l == picked
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(if (on) scheme.primary.copy(alpha = .14f) else androidx.compose.ui.graphics.Color.Transparent)
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp)).background(if (on) scheme.primary.copy(alpha = .14f) else androidx.compose.ui.graphics.Color.Transparent)
                     .clickable { onPick(l) }.padding(horizontal = 16.dp, vertical = 13.dp),
                 Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
             ) {
@@ -301,7 +301,7 @@ fun ImportSharedPage(shared: ShareText.Shared, onPlay: (List<Song>, Int, String)
             LazyColumn(Modifier.weight(1f)) {
                 item {
                     if (roomy) Label("Name", Modifier.padding(top = 0.dp))
-                    OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(14.dp))
+                    OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(4.dp))
                     val n = shared.songs.size
                     val files = shared.phoneFiles
                     Text(

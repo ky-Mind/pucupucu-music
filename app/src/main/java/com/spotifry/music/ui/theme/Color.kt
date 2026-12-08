@@ -32,20 +32,21 @@ val darkColors = darkColorScheme(
 )
 
 val lightColors = lightColorScheme(
-    background = Color(0xFFF4F5F7),
-    surface = Color(0xFFFFFFFF),
-    surfaceContainer = Color(0xFFFFFFFF),
-    surfaceContainerHigh = Color(0xFFE6E8EC),
-    outlineVariant = Color(0xFFE1E4E8),
-    outline = Color(0xFFC9CDD3),
-    onBackground = Color(0xFF15181C),
-    onSurface = Color(0xFF15181C),
-    onSurfaceVariant = Color(0xFF525A64),
+    // Pucupucu: paper, cards with ink outlines, leaf green
+    background = Color(0xFFE9EBE4),
+    surface = Color(0xFFFBFBF6),
+    surfaceContainer = Color(0xFFFBFBF6),
+    surfaceContainerHigh = Color(0xFFDDDED6),
+    outlineVariant = Color(0xFFC9C8C1),
+    outline = Color(0xFF1E2023),
+    onBackground = Color(0xFF1E2023),
+    onSurface = Color(0xFF1E2023),
+    onSurfaceVariant = Color(0xFF4A4D52),
     primary = EmberDeep,
     onPrimary = Color.White,
-    secondaryContainer = Color(0xFFE6E8EC),
-    onSecondaryContainer = Color(0xFF15181C),
-    error = Color(0xFFB3261E),
+    secondaryContainer = Color(0xFFA9C98F),
+    onSecondaryContainer = Color(0xFF1E2023),
+    error = Color(0xFF9B2D22),
 )
 
 /** The colour schemes with [a] as the accent; [black] swaps the dark greys for true black, cards a step above it. */

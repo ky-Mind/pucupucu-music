@@ -85,7 +85,7 @@ fun AccentPicker(choice: String, color: Int, onDone: (String, Int) -> Unit, onDi
             Text("Accent colour", style = MaterialTheme.typography.headlineSmall)
             // preview: what the colour looks like on the app's own text and button
             Row(
-                Modifier.padding(vertical = 14.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(scheme.background).padding(12.dp),
+                Modifier.padding(vertical = 14.dp).fillMaxWidth().clip(RoundedCornerShape(4.dp)).background(scheme.background).padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -98,7 +98,7 @@ fun AccentPicker(choice: String, color: Int, onDone: (String, Int) -> Unit, onDi
             }
             val hueColor = Color.hsv(h, 1f, 1f)
             BoxWithConstraints(
-                Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(16.dp))
+                Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(4.dp))
                     .drawBehind {
                         drawRect(Brush.horizontalGradient(listOf(Color.White, hueColor)))
                         drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black)))
@@ -128,7 +128,7 @@ fun AccentPicker(choice: String, color: Int, onDone: (String, Int) -> Unit, onDi
                 listOfNotNull(AccentChoice.PHONE.takeIf { android.os.Build.VERSION.SDK_INT >= 31 }, AccentChoice.EMBER, AccentChoice.BLUE, AccentChoice.GOLDEN, AccentChoice.CHILI).forEach { c ->
                     val on = picked == c
                     Column(
-                        Modifier.clip(RoundedCornerShape(12.dp)).clickable(role = Role.RadioButton, onClickLabel = c.label) { pick(c) }.padding(4.dp),
+                        Modifier.clip(RoundedCornerShape(4.dp)).clickable(role = Role.RadioButton, onClickLabel = c.label) { pick(c) }.padding(4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         val dot = Modifier.size(40.dp).clip(CircleShape)

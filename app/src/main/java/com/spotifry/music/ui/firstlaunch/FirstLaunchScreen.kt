@@ -215,7 +215,7 @@ internal fun ArtistsStep(
 private fun Note(lead: String, text: String, action: String? = null, onAction: () -> Unit = {}) {
     val scheme = MaterialTheme.colorScheme
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(scheme.surface).border(1.dp, scheme.outlineVariant, RoundedCornerShape(14.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().then(com.spotifry.music.ui.theme.PixelCard).border(1.dp, scheme.outlineVariant, RoundedCornerShape(4.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
         Arrangement.spacedBy(6.dp),
     ) {
         Text(androidx.compose.ui.text.buildAnnotatedString {
@@ -335,13 +335,13 @@ internal fun LinkStep(
                     OutlinedTextField(
                         link, { link = it }, Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 22.dp), singleLine = true,
                         placeholder = { Text("open.spotify.com/playlist/…") }, leadingIcon = { Icon(Icons.Link, null) },
-                        isError = err != null, shape = RoundedCornerShape(16.dp),
+                        isError = err != null, shape = RoundedCornerShape(4.dp),
                         supportingText = { Text(err ?: if (link.isNotEmpty() && link == copied) "Link found on the clipboard, filled in for you." else "Public playlists only, up to 100 songs.") },
                     )
                     if (failed != null && link == shownFor) {
                         Note2(failed, if (offline) "No connection. Reading the link needs internet. Nothing was added." else null)
                     } else Column(
-                        Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(scheme.surface).padding(16.dp),
+                        Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp).fillMaxWidth().then(com.spotifry.music.ui.theme.PixelCard).padding(16.dp),
                     ) {
                         Text("In Spotify", style = MaterialTheme.typography.titleSmall)
                         listOf("Open the playlist", "Share, then Copy link", "Come back here").forEachIndexed { i, t ->
@@ -373,7 +373,7 @@ internal fun LinkStep(
 private fun Note2(message: String, extra: String?) {
     val scheme = MaterialTheme.colorScheme
     Column(
-        Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(scheme.surface).padding(16.dp),
+        Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp).fillMaxWidth().then(com.spotifry.music.ui.theme.PixelCard).padding(16.dp),
         Arrangement.spacedBy(6.dp),
     ) {
         Text(message, style = MaterialTheme.typography.titleMedium)

@@ -52,7 +52,7 @@ internal fun LyricsPeek(lyrics: LyricsUi, sung: () -> Long, onShowAll: () -> Uni
     val base = modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("lyrics peek")
     when {
         line != null -> Row(
-            base.clip(RoundedCornerShape(8.dp))
+            base.clip(RoundedCornerShape(4.dp))
                 .clickable(role = Role.Button, onClickLabel = "Show all lyrics", onClick = onShowAll)
                 // one stop for a screen reader, reading the line being sung; the rest isn't read out as it changes
                 .clearAndSetSemantics { role = Role.Button; contentDescription = "Show all lyrics. $line"; onClick("Show all lyrics") { onShowAll(); true } },
@@ -66,8 +66,8 @@ internal fun LyricsPeek(lyrics: LyricsUi, sung: () -> Long, onShowAll: () -> Uni
         }
         // no line to show: a quiet row of the same shape, so there is no hole under the title
         lyrics == LyricsUi.Loading -> QuietPeek(base, "Looking for lyrics…", false)
-        lyrics == LyricsUi.Failed -> QuietPeek(base.clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = "Try again", onClick = onRetry), "Couldn't load lyrics · Try again", true)
-        else -> QuietPeek(base.clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClickLabel = "Show all lyrics", onClick = onShowAll), "Lyrics", true)
+        lyrics == LyricsUi.Failed -> QuietPeek(base.clip(RoundedCornerShape(4.dp)).clickable(onClickLabel = "Try again", onClick = onRetry), "Couldn't load lyrics · Try again", true)
+        else -> QuietPeek(base.clip(RoundedCornerShape(4.dp)).clickable(role = Role.Button, onClickLabel = "Show all lyrics", onClick = onShowAll), "Lyrics", true)
     }
 }
 

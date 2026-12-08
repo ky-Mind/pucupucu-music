@@ -131,7 +131,7 @@ private val NONSTOP = listOf(ALL_DAY) + MOODS.filter { it.name in setOf("Chill",
 private fun MadeForYouCard(onOpen: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Box(
-        Modifier.width(150.dp).height(104.dp).clip(RoundedCornerShape(16.dp)).background(scheme.primary).drawBehind { moodArt { you() } }.clickable(role = Role.Button, onClick = onOpen).padding(12.dp),
+        Modifier.width(150.dp).height(104.dp).clip(RoundedCornerShape(4.dp)).background(scheme.primary).drawBehind { moodArt { you() } }.clickable(role = Role.Button, onClick = onOpen).padding(12.dp),
         Alignment.BottomStart,
     ) { Text("Made for you", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = scheme.onPrimary, maxLines = 2) }
 }
