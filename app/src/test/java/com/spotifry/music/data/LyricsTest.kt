@@ -51,7 +51,7 @@ class LyricsTest {
         val body = if (path.endsWith("/get")) get?.toString() else search.toString()
         Response.Builder().request(c.request()).protocol(Protocol.HTTP_1_1).code(if (body == null) 404 else 200).message("x")
             .body((body ?: "").toResponseBody()).build()
-    }.build(), off = { setOf(Lyrics.BETTER_LYRICS, Lyrics.LRC_RED, Lyrics.PORTATO, Lyrics.SIMPMUSIC, Lyrics.NETEASE, Lyrics.DEEZER, Lyrics.UNISON) })
+    }.build(), off = { setOf(Lyrics.BETTER_LYRICS, Lyrics.LRC_RED, Lyrics.PORTATO, Lyrics.SIMPMUSIC, Lyrics.NETEASE, Lyrics.DEEZER, Lyrics.UNISON, Lyrics.KUGOU) })
 
     @Test fun instrumentalExactMatchIsFinalAndSkipsTheSearch() = runBlocking {
         val asked = mutableListOf<String>()
@@ -153,6 +153,14 @@ class LyricsTest {
         assertEquals(27_540L, lines[0].words[0].endMs)
         assertEquals("I've been on", lines[1].text)
         assertEquals(30_180L, lines[1].words.first().startMs)
+    }
+
+    @Test fun simpMusicKeepsASpaceThatComesAsItsOwnBlankTag() {
+        val raw = "[00:50.38] <00:50.38>It's<00:50.42> <00:50.55>late<00:50.81> <00:50.88>at<00:51.00> <00:51.16>night"
+        val line = LyricsSource.parseRichSync(raw).single()
+        assertEquals("It's late at night", line.text)
+        assertEquals(listOf(50_380L, 50_550L, 50_880L, 51_160L), line.words.map { it.startMs })
+        assertEquals("It's ", line.words[0].text)
     }
 
     @Test fun simpMusicPicksTheEntryNearestInLengthAndNeverBeyondThreeSeconds() {
