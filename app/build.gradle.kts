@@ -20,8 +20,8 @@ android {
         applicationId = "com.kymind.pucupucumusic"
         minSdk = 24
         targetSdk = 36
-        versionCode = 33
-        versionName = "1.0.2"
+        versionCode = 34
+        versionName = "1.0.3"
         // shown under Settings > About, so it is clear when the YouTube reader is due an update
         buildConfigField("String", "NEWPIPE_VERSION", "\"${libs.versions.newpipe.get()}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

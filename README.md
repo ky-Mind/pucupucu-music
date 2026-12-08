@@ -2,7 +2,7 @@
 
 # Pucupucu Music
 
-Pemutar musik tanpa iklan bergaya piksel, teman dari aplikasi **Pucupucu**. Untuk Android, Linux dan Windows.
+Pemutar musik tanpa iklan bergaya piksel, teman dari aplikasi **[Pucupucu](https://github.com/ky-Mind/pucupucu-releases)**. Untuk Android, Linux dan Windows. Dari dalam Pucupucu, menu **Musik → Pucupucu Music** membuka (atau memasang) pemutar ini langsung.
 
 </div>
 

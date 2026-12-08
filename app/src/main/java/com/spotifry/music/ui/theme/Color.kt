@@ -5,14 +5,14 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-/** Ember orange, the flame under the pan: the one accent. Buttons, the selected tab, progress, the saved mark and the glow at the top of each screen. */
+/** Hijau daun Pucupucu, satu-satunya aksen: tombol, tab terpilih, progres, tanda tersimpan, dan cahaya di atas tiap layar. Terang untuk tema gelap, tua (daun-2 #3d6436) untuk tema terang. */
 val Ember = Color(0xFF8DBF6A)
 val EmberDeep = Color(0xFF3D6436)
-/** The background of the Spotifried story, on either theme. */
+/** Latar cerita, di tema mana pun. */
 val StoryBlack = Color(0xFF0B0B0C)
 
-/** Muted tones for covers that have no image yet. Not part of the interface palette. */
-val placeholderTones = listOf(Color(0xFF6D8FB0), Color(0xFF4F6D63), Color(0xFF8A4A5A), Color(0xFF5D5785), Color(0xFF7A5B37))
+/** Nada teduh dari dunia Pucupucu (langit, daun, kayu, blush, batu) untuk sampul yang belum ada gambarnya. Bukan bagian palet antarmuka. */
+val placeholderTones = listOf(Color(0xFF6D8FB0), Color(0xFF5C7A50), Color(0xFF8D7262), Color(0xFFB07069), Color(0xFF7C7F84))
 
 val darkColors = darkColorScheme(
     background = Color(0xFF0C0D10),
