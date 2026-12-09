@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/img/banner.png" alt="Pucupucu Music — teman dari Pucupucu" width="100%">
+  <img src="site/img/banner.png" alt="Pucupucu Music — teman dari Pucupucu" width="100%">
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 ## Sekilas
 
 <p align="center">
-  <img src="docs/img/demo.gif" width="260" alt="Demo: berpindah layar di Pucupucu Music">
+  <img src="site/img/demo.gif" width="260" alt="Demo: berpindah layar di Pucupucu Music">
 </p>
 
 <p align="center">
