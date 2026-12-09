@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cara pasang Pucupucu Music — Android, Linux, Windows, Mac</title>
+<meta name="description" content="Panduan memasang Pucupucu Music di Android, Linux, Windows, dan Mac: langkah singkat, perintah siap salin-tempel, dan cara memunculkan ikon aplikasi.">
+<meta name="theme-color" content="#f2ead9">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<style>
+@font-face { font-family:"Pixelify"; src:url("fonts/PixelifySans.ttf") format("truetype"); font-weight:400 700; font-display:swap; }
+:root{
+  --paper:#f2ead9; --paper2:#eaddc6; --card:#fbf7ee;
+  --ink:#20201c; --ink2:#5c564a; --ink3:#8a8375;
+  --leaf:#5c8a45; --leaf2:#3d6436; --leaf3:#a9c98f; --coral:#c4615a;
+  --line:2px solid var(--ink); --sh:4px 4px 0 var(--ink); --sh-sm:3px 3px 0 var(--ink);
+  --px:"Pixelify", ui-monospace, system-ui, sans-serif;
+  --sans: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono: ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box} html,body{margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.65 var(--sans);color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(rgba(32,32,28,.05) 1.2px,transparent 1.2px);background-size:14px 14px;-webkit-font-smoothing:antialiased}
+a{color:var(--leaf2)}
+.wrap{width:min(860px,92vw);margin:0 auto}
+.px{font-family:var(--px)}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(242,234,217,.92);backdrop-filter:blur(6px);border-bottom:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--px);font-size:18px;text-decoration:none;color:var(--ink)}
+.brand img{width:32px;height:32px;border:var(--line);box-shadow:var(--sh-sm)}
+.nav .back{margin-left:auto;font-family:var(--px);font-size:15px;text-decoration:none;color:var(--ink);border:var(--line);background:#fff;padding:8px 13px;box-shadow:var(--sh-sm)}
+h1{font-family:var(--px);font-size:clamp(34px,6vw,52px);line-height:1.02;margin:34px 0 10px}
+.lede{color:var(--ink2);font-size:18px;margin:0 0 22px;max-width:60ch}
+/* OS switcher */
+.switch{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.switch a{font-family:var(--px);font-size:16px;text-decoration:none;color:var(--ink);border:var(--line);background:#fff;padding:10px 15px;box-shadow:var(--sh-sm);display:flex;align-items:center;gap:8px}
+.switch a:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.switch a svg{width:18px;height:18px;fill:var(--leaf2)}
+/* OS block */
+.os{background:var(--card);border:var(--line);box-shadow:var(--sh);padding:26px;margin:0 0 30px;scroll-margin-top:80px}
+.os > h2{font-family:var(--px);font-size:30px;margin:0 0 4px;display:flex;align-items:center;gap:12px}
+.os > h2 svg{width:30px;height:30px;fill:var(--leaf2)}
+.os .meta{color:var(--ink3);font-size:14px;font-family:var(--px);margin:0 0 18px}
+.dlbtn{display:inline-flex;align-items:center;gap:10px;font-family:var(--px);font-size:18px;text-decoration:none;
+  background:var(--leaf);color:#fff;border:var(--line);box-shadow:var(--sh);padding:14px 20px;margin:0 0 22px}
+.dlbtn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.dlbtn svg{width:20px;height:20px;fill:#fff}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps > li{position:relative;padding:0 0 18px 46px;counter-increment:s}
+ol.steps > li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;
+  font-family:var(--px);font-size:16px;display:grid;place-items:center;background:var(--leaf2);color:#fff;border-radius:50%}
+ol.steps > li::after{content:"";position:absolute;left:14px;top:30px;bottom:6px;width:2px;background:var(--leaf3)}
+ol.steps > li:last-child::after{display:none}
+ol.steps b{font-weight:600}
+/* command box */
+.cmd{position:relative;background:#15161a;color:#e8f0dd;border:var(--line);box-shadow:var(--sh-sm);border-radius:0;
+  font:13px/1.6 var(--mono);padding:14px 90px 14px 14px;margin:10px 0 4px;white-space:pre-wrap;word-break:break-word;overflow:auto}
+.cmd .copy{position:absolute;top:8px;right:8px;font-family:var(--px);font-size:13px;color:#15161a;background:var(--leaf3);
+  border:2px solid #0c0d10;box-shadow:2px 2px 0 #0c0d10;padding:5px 11px;cursor:pointer}
+.cmd .copy.ok{background:var(--leaf);color:#fff}
+.note{background:#fff;border-left:5px solid var(--coral);padding:12px 15px;margin:10px 0;font-size:14.5px;color:var(--ink2)}
+.note b{color:var(--ink)}
+.icon-fix{margin:18px 0 0;border-top:2px dashed var(--leaf3);padding-top:16px}
+.icon-fix h3{font-family:var(--px);font-size:19px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.icon-fix h3 svg{width:20px;height:20px;fill:none;stroke:var(--leaf2);stroke-width:2}
+code.inl{font-family:var(--mono);font-size:13px;background:rgba(32,32,28,.08);padding:1px 6px;border-radius:5px}
+footer{background:var(--ink);color:#bcb6a8;border-top:var(--line);padding:30px 0;margin-top:20px;text-align:center;font-size:14px}
+footer a{color:#bcd4ac}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.svg" alt=""> Pucupucu Music</a>
+    <a class="back" href="index.html">← Beranda</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Cara pasang</h1>
+  <p class="lede">Pilih perangkatmu. Tiap langkah singkat, perintahnya tinggal <b>Salin</b> lalu tempel di terminal. Di bagian bawah tiap OS ada cara <b>memunculkan ikon aplikasi</b> kalau belum muncul.</p>
+
+  <div class="switch">
+    <a href="#android"><svg viewBox="0 0 24 24"><path d="M7 4 6 2m11 2 1-2M5 9a7 7 0 0 1 14 0zM4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>Android</a>
+    <a href="#linux"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 1 5 5c0 2-1 3-1 5l3 7H5l3-7c0-2-1-3-1-5a5 5 0 0 1 5-5z"/></svg>Linux</a>
+    <a href="#windows"><svg viewBox="0 0 24 24"><path d="M3 5l8-1v7H3zM13 3.7 21 3v9h-8zM3 12h8v7l-8-1zM13 12h8v8l-8-1z"/></svg>Windows</a>
+    <a href="#mac"><svg viewBox="0 0 24 24"><path d="M16 3c0 2-1.6 3.5-3.4 3.4C12.4 4.6 14 3 16 3zM19 17c-.5 1.2-1.1 2.3-2 3.3-.8.9-1.5 1.5-2.4 1.5-.9 0-1.2-.6-2.3-.6s-1.4.6-2.3.6c-.9 0-1.6-.7-2.4-1.6C3.8 18.4 2.9 14 5 11.3c.9-1.2 2.2-1.9 3.4-1.9 1 0 1.7.6 2.4.6.6 0 1.6-.7 2.8-.6.9 0 2.3.4 3.2 1.7-2.8 1.6-2.3 5.5.2 6.2z"/></svg>Mac</a>
+  </div>
+
+  <!-- ===================== ANDROID ===================== -->
+  <section class="os" id="android">
+    <h2><svg viewBox="0 0 24 24"><path d="M7 4 6 2m11 2 1-2M5 9a7 7 0 0 1 14 0zM4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>Android</h2>
+    <p class="meta">Android 7.0+ · file .apk · ikon muncul otomatis</p>
+    <a class="dlbtn" href="https://github.com/ky-Mind/pucupucu-music/releases/download/v1.0.3/pucupucu-music-1.0.3.apk"><svg viewBox="0 0 24 24"><path d="M12 3v12l4-4 1.4 1.4L12 18.8 6.6 12.4 8 11l4 4V3zM4 20h16v-2H4z"/></svg>Unduh APK</a>
+    <ol class="steps">
+      <li><b>Unduh APK</b> lewat tombol di atas (langsung dari HP).</li>
+      <li><b>Buka file-nya</b> dari notifikasi unduhan atau aplikasi Berkas.</li>
+      <li>Android nanya izin memasang dari sumber ini — <b>izinkan sekali</b>, lalu ketuk <b>Pasang</b>.</li>
+      <li>Selesai. Ikon <b>Pucupucu Music</b> langsung muncul di layar aplikasi. Pembaruan berikutnya otomatis dari dalam aplikasi.</li>
+    </ol>
+    <div class="icon-fix">
+      <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>Ikon tidak muncul?</h3>
+      Buka laci aplikasi (geser layar ke atas) dan cari "Pucupucu". Kalau masih kosong, pasang ulang APK-nya — pemasangan yang sukses selalu menaruh ikonnya sendiri.
+    </div>
+  </section>
+
+  <!-- ===================== LINUX ===================== -->
+  <section class="os" id="linux">
+    <h2><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 1 5 5c0 2-1 3-1 5l3 7H5l3-7c0-2-1-3-1-5a5 5 0 0 1 5-5z"/></svg>Linux</h2>
+    <p class="meta">x86-64 · AppImage · butuh mpv &amp; ffmpeg</p>
+    <a class="dlbtn" href="https://github.com/ky-Mind/pucupucu-music/releases/latest/download/Pucupucu-Music-linux-x86_64.AppImage"><svg viewBox="0 0 24 24"><path d="M12 3v12l4-4 1.4 1.4L12 18.8 6.6 12.4 8 11l4 4V3zM4 20h16v-2H4z"/></svg>Unduh AppImage</a>
+    <ol class="steps">
+      <li><b>Pasang mpv &amp; ffmpeg</b> (sekali saja — buat memutar lagu). Salin, tempel di terminal:
+        <div class="cmd" data-copy="sudo apt install -y mpv ffmpeg"><button class="copy">Salin</button>sudo apt install -y mpv ffmpeg</div>
+        <div class="note">Bukan Ubuntu/Debian? Fedora: <code class="inl">sudo dnf install mpv ffmpeg</code> · Arch: <code class="inl">sudo pacman -S mpv ffmpeg</code></div>
+      </li>
+      <li><b>Beri izin jalan</b> ke file-nya:
+        <div class="cmd" data-copy="chmod +x ~/Downloads/Pucupucu-Music-linux-x86_64.AppImage"><button class="copy">Salin</button>chmod +x ~/Downloads/Pucupucu-Music-linux-x86_64.AppImage</div>
+      </li>
+      <li><b>Jalankan.</b> Klik dua kali file-nya di Berkas, atau lewat terminal:
+        <div class="cmd" data-copy="~/Downloads/Pucupucu-Music-linux-x86_64.AppImage"><button class="copy">Salin</button>~/Downloads/Pucupucu-Music-linux-x86_64.AppImage</div>
+      </li>
+    </ol>
+    <div class="icon-fix">
+      <h3><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Biar ada ikon &amp; masuk menu aplikasi</h3>
+      AppImage tidak "terpasang" seperti biasa, jadi ikonnya tidak otomatis masuk menu. Jalankan sekali perintah ini: ia memindah app ke <code class="inl">~/Apps</code>, mengambil ikonnya, dan membuat entri menu. Setelah itu "Pucupucu Music" muncul di daftar aplikasi dengan ikonnya.
+      <div class="cmd" data-copy='mkdir -p ~/Apps ~/.local/share/applications ~/.local/share/icons
+mv -f ~/Downloads/Pucupucu-Music-linux-x86_64.AppImage ~/Apps/
+chmod +x ~/Apps/Pucupucu-Music-linux-x86_64.AppImage
+cd /tmp &amp;&amp; rm -rf squashfs-root &amp;&amp; ~/Apps/Pucupucu-Music-linux-x86_64.AppImage --appimage-extract >/dev/null 2>&amp;1
+cp "$(find /tmp/squashfs-root -maxdepth 2 -name "*.png" | head -1)" ~/.local/share/icons/pucupucu-music.png
+cat > ~/.local/share/applications/pucupucu-music.desktop <<EOF
+[Desktop Entry]
+Type=Application
+Name=Pucupucu Music
+Exec=$HOME/Apps/Pucupucu-Music-linux-x86_64.AppImage
+Icon=$HOME/.local/share/icons/pucupucu-music.png
+Categories=AudioVideo;Audio;Player;
+Terminal=false
+EOF
+update-desktop-database ~/.local/share/applications 2>/dev/null; echo "Selesai — cari Pucupucu Music di menu aplikasi"'><button class="copy">Salin</button>mkdir -p ~/Apps ~/.local/share/applications ~/.local/share/icons
+mv -f ~/Downloads/Pucupucu-Music-linux-x86_64.AppImage ~/Apps/
+chmod +x ~/Apps/Pucupucu-Music-linux-x86_64.AppImage
+cd /tmp &amp;&amp; rm -rf squashfs-root &amp;&amp; ~/Apps/Pucupucu-Music-linux-x86_64.AppImage --appimage-extract >/dev/null 2>&amp;1
+cp "$(find /tmp/squashfs-root -maxdepth 2 -name "*.png" | head -1)" ~/.local/share/icons/pucupucu-music.png
+cat > ~/.local/share/applications/pucupucu-music.desktop &lt;&lt;EOF
+[Desktop Entry]
+Type=Application
+Name=Pucupucu Music
+Exec=$HOME/Apps/Pucupucu-Music-linux-x86_64.AppImage
+Icon=$HOME/.local/share/icons/pucupucu-music.png
+Categories=AudioVideo;Audio;Player;
+Terminal=false
+EOF
+update-desktop-database ~/.local/share/applications 2>/dev/null; echo "Selesai — cari Pucupucu Music di menu aplikasi"</div>
+      <div class="note"><b>Catatan:</b> perintah ini memakai file di <code class="inl">~/Downloads</code>. Kalau file-mu sudah di <code class="inl">~/Apps</code>, baris <code class="inl">mv</code>-nya akan dilewati — tidak masalah.</div>
+      <h3 style="margin-top:16px"><svg viewBox="0 0 24 24"><path d="M12 3v7M12 10l3-3M12 10 9 7M5 21h14"/></svg>Taruh di dock (bar kiri) biar gampang dibuka</h3>
+      Setelah langkah di atas, buka laci aplikasi (tekan <b>Super/Windows</b> atau tombol kisi di dock), cari <b>Pucupucu Music</b>. <b>Klik kanan</b> ikonnya → <b>Add to Favorites</b> (atau "Tambahkan ke Favorit"). Ikonnya langsung nempel di dock kiri — tinggal klik kapan saja. Bisa juga klik kanan ikonnya di dock <b>saat aplikasi sedang jalan</b> → Add to Favorites.
+    </div>
+  </section>
+
+  <!-- ===================== WINDOWS ===================== -->
+  <section class="os" id="windows">
+    <h2><svg viewBox="0 0 24 24"><path d="M3 5l8-1v7H3zM13 3.7 21 3v9h-8zM3 12h8v7l-8-1zM13 12h8v8l-8-1z"/></svg>Windows</h2>
+    <p class="meta">Windows 10/11 64-bit · pemasang .msi · ikon &amp; pintasan otomatis</p>
+    <a class="dlbtn" href="https://github.com/ky-Mind/pucupucu-music/releases/latest/download/Pucupucu-Music-windows-x64.msi"><svg viewBox="0 0 24 24"><path d="M12 3v12l4-4 1.4 1.4L12 18.8 6.6 12.4 8 11l4 4V3zM4 20h16v-2H4z"/></svg>Unduh .msi</a>
+    <ol class="steps">
+      <li><b>Unduh</b> file <code class="inl">.msi</code> lewat tombol di atas.</li>
+      <li><b>Klik dua kali</b> file-nya untuk menjalankan pemasang, lalu ikuti <b>Next → Install</b>.</li>
+      <li>Muncul layar biru <b>"Windows protected your PC"</b>? Itu karena aplikasinya belum bersertifikat berbayar. Klik <b>More info → Run anyway</b>.</li>
+      <li>Selesai. Pintasan <b>Pucupucu Music</b> otomatis dibuat di <b>Start Menu</b> (dan desktop) lengkap dengan ikonnya.</li>
+    </ol>
+    <div class="icon-fix">
+      <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>Ikon tidak muncul?</h3>
+      Tekan tombol <b>Windows</b> lalu ketik "Pucupucu" — pintasannya pasti ada di Start Menu. Mau di desktop juga? Klik kanan hasilnya → <b>Open file location</b> → klik kanan pintasannya → <b>Send to → Desktop</b>.
+    </div>
+  </section>
+
+  <!-- ===================== MAC ===================== -->
+  <section class="os" id="mac">
+    <h2><svg viewBox="0 0 24 24"><path d="M16 3c0 2-1.6 3.5-3.4 3.4C12.4 4.6 14 3 16 3zM19 17c-.5 1.2-1.1 2.3-2 3.3-.8.9-1.5 1.5-2.4 1.5-.9 0-1.2-.6-2.3-.6s-1.4.6-2.3.6c-.9 0-1.6-.7-2.4-1.6C3.8 18.4 2.9 14 5 11.3c.9-1.2 2.2-1.9 3.4-1.9 1 0 1.7.6 2.4.6.6 0 1.6-.7 2.8-.6.9 0 2.3.4 3.2 1.7-2.8 1.6-2.3 5.5.2 6.2z"/></svg>macOS</h2>
+    <p class="meta">Apple Silicon (M1+) · disk image .dmg · ikon di Launchpad otomatis</p>
+    <a class="dlbtn" href="https://github.com/ky-Mind/pucupucu-music/releases/latest/download/Pucupucu-Music-macos-arm64.dmg"><svg viewBox="0 0 24 24"><path d="M12 3v12l4-4 1.4 1.4L12 18.8 6.6 12.4 8 11l4 4V3zM4 20h16v-2H4z"/></svg>Unduh .dmg</a>
+    <ol class="steps">
+      <li><b>Unduh</b> file <code class="inl">.dmg</code>, lalu klik dua kali untuk membukanya.</li>
+      <li><b>Seret ikon Pucupucu Music</b> ke folder <b>Applications</b>.</li>
+      <li>Saat pertama dibuka, Mac menolak karena app belum ditandatangani Apple. <b>Klik kanan</b> ikonnya di Applications → <b>Open</b> → <b>Open</b>. Cukup sekali.</li>
+      <li>Masih ditolak ("rusak / tidak bisa dibuka")? Jalankan ini sekali di <b>Terminal</b> untuk melepas tanda karantina:
+        <div class="cmd" data-copy='xattr -dr com.apple.quarantine "/Applications/Pucupucu Music.app"'><button class="copy">Salin</button>xattr -dr com.apple.quarantine "/Applications/Pucupucu Music.app"</div>
+      </li>
+    </ol>
+    <div class="icon-fix">
+      <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>Ikon tidak muncul?</h3>
+      Buka <b>Launchpad</b> atau folder <b>Applications</b> dan cari "Pucupucu" — ikonnya ada di situ. Mau di Dock? Seret ikonnya dari Applications ke Dock.
+    </div>
+  </section>
+
+  <p style="margin:0 0 40px"><a href="index.html" class="px">← Kembali ke beranda</a></p>
+</main>
+
+<footer>
+  <div class="wrap">Butuh bantuan? Buka <a href="https://github.com/ky-Mind/pucupucu-music/issues" target="_blank" rel="noopener">Issues di GitHub</a> · <a href="index.html">Pucupucu Music</a></div>
+</footer>
+
+<script>
+  function flash(btn){
+    var old = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', old);
+    btn.textContent = 'Tersalin ✓'; btn.classList.add('ok');
+    setTimeout(function(){ btn.textContent = old; btn.classList.remove('ok'); }, 1600);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('.cmd .copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.parentElement.getAttribute('data-copy');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ flash(btn); }, function(){ fallbackCopy(text); flash(btn); });
+      } else { fallbackCopy(text); flash(btn); }
+    });
+  });
+</script>
+</body>
+</html>
