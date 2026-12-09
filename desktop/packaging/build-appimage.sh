@@ -14,6 +14,8 @@ out="desktop/build/appimage"
 dir="$out/AppDir"
 rm -rf "$dir"; mkdir -p "$dir/usr"
 cp -r "$app"/. "$dir/usr/"
+# the bundled player and tools must stay runnable (Gradle's resource copy can drop the executable bit)
+for t in mpv ffmpeg ffprobe; do [ -f "$dir/usr/lib/app/resources/$t" ] && chmod +x "$dir/usr/lib/app/resources/$t"; done
 # smaller download: no debug symbols in the native libraries (Java's, Skia's), and only SQLite's Linux x64 part, not its
 # Windows, Mac and ARM ones
 find "$dir" -name '*.so' -exec strip --strip-unneeded {} +
