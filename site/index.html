@@ -130,8 +130,10 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(242,234,217,.9);back
 .shotrow::-webkit-scrollbar-thumb{background:var(--ink);border:3px solid var(--paper2)}
 
 /* ---- download ---- */
-.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:760px){.dl{grid-template-columns:1fr}}
+.dl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.dl{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.dl{grid-template-columns:1fr}}
+.dl a code{font-family:var(--mono,ui-monospace,monospace);font-size:12px;background:rgba(32,32,28,.08);padding:1px 5px;border-radius:5px}
 .dl a{display:flex;flex-direction:column;gap:6px;background:var(--card);border:var(--line);box-shadow:var(--sh);
   padding:22px 20px;text-decoration:none}
 .dl a:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
@@ -194,7 +196,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #3a3a34;margin-top:14px;paddi
           <svg viewBox="0 0 24 24"><path d="M12 2a1 1 0 0 1 1 1v9.59l2.3-2.3 1.4 1.42L12 16.4l-4.7-4.7 1.4-1.4L11 12.6V3a1 1 0 0 1 1-1ZM4 18h16v3H4z"/></svg>
           Unduh APK Android
         </a>
-        <a class="btn" href="#unduh">Linux &amp; Windows</a>
+        <a class="btn" href="#unduh">Linux · Windows · Mac</a>
       </div>
     </div>
     <div class="art">
@@ -274,23 +276,28 @@ footer .fine{grid-column:1/-1;border-top:1px solid #3a3a34;margin-top:14px;paddi
   <div class="shead">
     <p class="eyebrow">Ambil sekarang</p>
     <h2>Gratis untuk semua perangkat.</h2>
-    <p>Satu versi terbaru: <strong class="px" id="ver">v1.0.3</strong>. Android siap pasang; Linux &amp; Windows ada di halaman rilis.</p>
+    <p>Versi terbaru: <strong class="px" id="ver">v1.0.3</strong>. Pilih perangkatmu — Android, Linux, Windows, atau Mac.</p>
   </div>
   <div class="dl">
-    <a href="https://github.com/ky-Mind/pucupucu-music/releases/latest" target="_blank" rel="noopener">
+    <a href="https://github.com/ky-Mind/pucupucu-music/releases/download/v1.0.3/pucupucu-music-1.0.3.apk">
       <strong><svg viewBox="0 0 24 24"><path d="M7 4 6 2m11 2 1-2M5 9a7 7 0 0 1 14 0zM4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>Android</strong>
       <span>APK untuk Android 7.0 ke atas. Pembaruan otomatis dari dalam aplikasi.</span>
       <em>Unduh APK →</em>
     </a>
-    <a href="https://github.com/ky-Mind/pucupucu-music/releases/latest" target="_blank" rel="noopener">
+    <a href="https://github.com/ky-Mind/pucupucu-music/releases/latest/download/Pucupucu-Music-linux-x86_64.AppImage">
       <strong><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 1 5 5c0 2-1 3-1 5l3 7H5l3-7c0-2-1-3-1-5a5 5 0 0 1 5-5z"/></svg>Linux</strong>
-      <span>AppImage untuk desktop. Jalan langsung tanpa pasang.</span>
-      <em>Lihat rilis →</em>
+      <span>AppImage x86-64. Beri izin jalan, lalu buka. Perlu <code>mpv</code> &amp; <code>ffmpeg</code> terpasang.</span>
+      <em>Unduh AppImage →</em>
     </a>
-    <a href="https://github.com/ky-Mind/pucupucu-music/releases/latest" target="_blank" rel="noopener">
+    <a href="https://github.com/ky-Mind/pucupucu-music/releases/latest/download/Pucupucu-Music-windows-x64.msi">
       <strong><svg viewBox="0 0 24 24"><path d="M3 5l8-1v7H3zM13 3.7 21 3v9h-8zM3 12h8v7l-8-1zM13 12h8v8l-8-1z"/></svg>Windows</strong>
-      <span>Pemasang untuk Windows 10 dan 11.</span>
-      <em>Lihat rilis →</em>
+      <span>Pemasang <code>.msi</code> untuk Windows 10 dan 11 (64-bit).</span>
+      <em>Unduh .msi →</em>
+    </a>
+    <a href="https://github.com/ky-Mind/pucupucu-music/releases/latest/download/Pucupucu-Music-macos-arm64.dmg">
+      <strong><svg viewBox="0 0 24 24"><path d="M16 3c0 2-1.6 3.5-3.4 3.4C12.4 4.6 14 3 16 3zM19 17c-.5 1.2-1.1 2.3-2 3.3-.8.9-1.5 1.5-2.4 1.5-.9 0-1.2-.6-2.3-.6s-1.4.6-2.3.6c-.9 0-1.6-.7-2.4-1.6C3.8 18.4 2.9 14 5 11.3c.9-1.2 2.2-1.9 3.4-1.9 1 0 1.7.6 2.4.6.6 0 1.6-.7 2.8-.6.9 0 2.3.4 3.2 1.7-2.8 1.6-2.3 5.5.2 6.2z"/></svg>macOS</strong>
+      <span>Disk image <code>.dmg</code> untuk Mac Apple Silicon. Buka lewat klik kanan → Buka saat pertama.</span>
+      <em>Unduh .dmg →</em>
     </a>
   </div>
 </section>
@@ -305,7 +312,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #3a3a34;margin-top:14px;paddi
     <details><summary>Butuh akun untuk memakainya?</summary><p>Tidak. Langsung cari dan putar — tanpa daftar, tanpa masuk akun.</p></details>
     <details><summary>Dari mana lagunya?</summary><p>Lagu diambil dari YouTube lewat NewPipe Extractor, langsung dari HP atau komputermu. Pucupucu Music tidak berafiliasi dengan YouTube, Google, Spotify, maupun Spotifry.</p></details>
     <details><summary>Apa hubungannya dengan Pucupucu?</summary><p>Pucupucu Music adalah teman dari aplikasi <a href="https://pucupucu.web.id" target="_blank" rel="noopener">Pucupucu</a>. Dari menu <b>Musik</b> di dalam Pucupucu, lagu diputar langsung di dalam aplikasi — atau kamu bisa pasang aplikasi ini terpisah.</p></details>
-    <details><summary>Perangkat apa saja yang didukung?</summary><p>Android 7.0 ke atas, serta Linux dan Windows untuk komputer.</p></details>
+    <details><summary>Perangkat apa saja yang didukung?</summary><p>Android 7.0 ke atas, serta Linux, Windows, dan Mac (Apple Silicon) untuk komputer. Di Linux perlu <code>mpv</code> dan <code>ffmpeg</code> terpasang.</p></details>
   </div>
 </section>
 </main>
