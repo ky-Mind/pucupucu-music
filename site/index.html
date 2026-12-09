@@ -134,6 +134,11 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(242,234,217,.9);back
 @media(max-width:1000px){.dl{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.dl{grid-template-columns:1fr}}
 .dl a code{font-family:var(--mono,ui-monospace,monospace);font-size:12px;background:rgba(32,32,28,.08);padding:1px 5px;border-radius:5px}
+.dl a{position:relative}
+.dl a.is-you{background:#edf4e4;border-color:var(--leaf2);order:-1}
+.dl a.is-you::after{content:"✓ Perangkatmu";position:absolute;top:-12px;right:14px;font-family:var(--px);font-size:12px;
+  background:var(--leaf);color:#fff;border:var(--line);box-shadow:2px 2px 0 var(--ink);padding:3px 10px;white-space:nowrap}
+.dl a.is-you em{color:var(--leaf2)}
 .dl a{display:flex;flex-direction:column;gap:6px;background:var(--card);border:var(--line);box-shadow:var(--sh);
   padding:22px 20px;text-decoration:none}
 .dl a:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
@@ -192,9 +197,9 @@ footer .fine{grid-column:1/-1;border-top:1px solid #3a3a34;margin-top:14px;paddi
         <span class="chip chip--coral"><i></i>Tanpa akun</span>
       </div>
       <div class="cta">
-        <a class="btn btn--leaf" href="https://github.com/ky-Mind/pucupucu-music/releases/download/v1.0.3/pucupucu-music-1.0.3.apk">
+        <a id="heroDl" class="btn btn--leaf" href="https://github.com/ky-Mind/pucupucu-music/releases/download/v1.0.3/pucupucu-music-1.0.3.apk">
           <svg viewBox="0 0 24 24"><path d="M12 2a1 1 0 0 1 1 1v9.59l2.3-2.3 1.4 1.42L12 16.4l-4.7-4.7 1.4-1.4L11 12.6V3a1 1 0 0 1 1-1ZM4 18h16v3H4z"/></svg>
-          Unduh APK Android
+          <span class="lbl">Unduh APK Android</span>
         </a>
         <a class="btn" href="#unduh">Linux · Windows · Mac</a>
       </div>
@@ -279,22 +284,22 @@ footer .fine{grid-column:1/-1;border-top:1px solid #3a3a34;margin-top:14px;paddi
     <p>Versi terbaru: <strong class="px" id="ver">v1.0.3</strong>. Pilih perangkatmu — Android, Linux, Windows, atau Mac.</p>
   </div>
   <div class="dl">
-    <a href="pasang.html#android">
+    <a href="pasang.html#android" data-os="android">
       <strong><svg viewBox="0 0 24 24"><path d="M7 4 6 2m11 2 1-2M5 9a7 7 0 0 1 14 0zM4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>Android</strong>
       <span>APK untuk Android 7.0 ke atas. Pembaruan otomatis dari dalam aplikasi.</span>
       <em>Cara pasang &amp; unduh →</em>
     </a>
-    <a href="pasang.html#linux">
+    <a href="pasang.html#linux" data-os="linux">
       <strong><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 1 5 5c0 2-1 3-1 5l3 7H5l3-7c0-2-1-3-1-5a5 5 0 0 1 5-5z"/></svg>Linux</strong>
       <span>AppImage x86-64. Beri izin jalan, lalu buka. Perlu <code>mpv</code> &amp; <code>ffmpeg</code> terpasang.</span>
       <em>Cara pasang &amp; unduh →</em>
     </a>
-    <a href="pasang.html#windows">
+    <a href="pasang.html#windows" data-os="windows">
       <strong><svg viewBox="0 0 24 24"><path d="M3 5l8-1v7H3zM13 3.7 21 3v9h-8zM3 12h8v7l-8-1zM13 12h8v8l-8-1z"/></svg>Windows</strong>
       <span>Pemasang <code>.msi</code> untuk Windows 10 dan 11 (64-bit).</span>
       <em>Cara pasang &amp; unduh →</em>
     </a>
-    <a href="pasang.html#mac">
+    <a href="pasang.html#mac" data-os="mac">
       <strong><svg viewBox="0 0 24 24"><path d="M16 3c0 2-1.6 3.5-3.4 3.4C12.4 4.6 14 3 16 3zM19 17c-.5 1.2-1.1 2.3-2 3.3-.8.9-1.5 1.5-2.4 1.5-.9 0-1.2-.6-2.3-.6s-1.4.6-2.3.6c-.9 0-1.6-.7-2.4-1.6C3.8 18.4 2.9 14 5 11.3c.9-1.2 2.2-1.9 3.4-1.9 1 0 1.7.6 2.4.6.6 0 1.6-.7 2.8-.6.9 0 2.3.4 3.2 1.7-2.8 1.6-2.3 5.5.2 6.2z"/></svg>macOS</strong>
       <span>Disk image <code>.dmg</code> untuk Mac Apple Silicon. Buka lewat klik kanan → Buka saat pertama.</span>
       <em>Cara pasang &amp; unduh →</em>
@@ -338,5 +343,26 @@ footer .fine{grid-column:1/-1;border-top:1px solid #3a3a34;margin-top:14px;paddi
   </div>
 </footer>
 
+<script>
+(function(){
+  var ua = (navigator.userAgent || "");
+  var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "").toLowerCase();
+  var os = null;
+  if (/android/i.test(ua)) os = "android";
+  else if (/iphone|ipad|ipod/i.test(ua)) os = "ios";
+  else if (/win/.test(plat) || /windows/i.test(ua)) os = "windows";
+  else if (/mac/.test(plat) || /mac os x|macintosh/i.test(ua)) os = "mac";
+  else if (/linux/.test(plat) || /linux|x11/i.test(ua)) os = "linux";
+  if (!os || os === "ios") return; // tidak ada build iOS: biarkan bawaan (Android)
+  var card = document.querySelector('.dl a[data-os="' + os + '"]');
+  if (card) card.classList.add("is-you");
+  var hero = document.getElementById("heroDl"), lbl = hero && hero.querySelector(".lbl");
+  var names = { android:"Android", linux:"Linux", windows:"Windows", mac:"Mac" };
+  if (hero && lbl) {
+    lbl.textContent = "Unduh untuk " + names[os];
+    hero.setAttribute("href", "pasang.html#" + os);
+  }
+})();
+</script>
 </body>
 </html>
