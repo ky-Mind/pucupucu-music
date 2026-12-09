@@ -32,8 +32,37 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - name: Tools (mpv, ffmpeg, zip, binutils)
-        run: sudo apt-get update && sudo apt-get install -y mpv ffmpeg zip binutils
+      - name: Tools (mpv, ffmpeg, zip, binutils, patchelf)
+        run: sudo apt-get update && sudo apt-get install -y mpv ffmpeg zip binutils patchelf curl file
+      # Bundle mpv + ffmpeg (and the media libraries they need) inside the app, so the AppImage plays music
+      # without the user installing mpv. Host-provided libraries (glibc, X11, OpenGL, ALSA/PulseAudio...) are
+      # left out using the AppImage project's excludelist; everything else travels in resources/libs via rpath.
+      - name: Bundle mpv and ffmpeg into the app
+        run: |
+          out=desktop/app-resources/linux
+          mkdir -p "$out/libs"
+          cp "$(command -v mpv)" "$out/mpv"
+          cp "$(command -v ffmpeg)" "$out/ffmpeg"
+          cp "$(command -v ffprobe)" "$out/ffprobe"
+          chmod u+w "$out"/mpv "$out"/ffmpeg "$out"/ffprobe
+          EXCL="$(curl -fsSL https://raw.githubusercontent.com/AppImage/pkg2appimage/master/excludelist | sed 's/#.*//' | tr -d ' \t' | grep -v '^$')"
+          excluded() { printf '%s\n' "$EXCL" | grep -qx "$1"; }
+          gather() {
+            ldd "$1" 2>/dev/null | awk '/=> \//{print $3}' | while read -r lib; do
+              base="$(basename "$lib")"
+              excluded "$base" && continue
+              [ -f "$out/libs/$base" ] && continue
+              cp -L "$lib" "$out/libs/$base" && chmod u+w "$out/libs/$base"
+              gather "$out/libs/$base"
+            done
+          }
+          for b in mpv ffmpeg ffprobe; do gather "$out/$b"; done
+          for b in "$out"/mpv "$out"/ffmpeg "$out"/ffprobe; do patchelf --set-rpath '$ORIGIN/libs' "$b"; done
+          for l in "$out"/libs/*.so*; do patchelf --set-rpath '$ORIGIN' "$l" 2>/dev/null || true; done
+          echo "bundled $(ls "$out/libs" | wc -l) libs, size:"; du -sh "$out"
+          # sanity: the bundled mpv runs with the system copy removed
+          sudo apt-get remove -y mpv >/dev/null 2>&1 || true
+          "$out/mpv" --version | head -1
       - name: Build AppImage
         run: bash desktop/packaging/build-appimage.sh
       - name: Publish to release
