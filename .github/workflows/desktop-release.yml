@@ -43,7 +43,7 @@ jobs:
           tag="${{ github.event.inputs.tag }}"; [ -z "$tag" ] && tag="${GITHUB_REF_NAME}"
           v=$(sed -n 's/.*packageVersion = "\(.*\)".*/\1/p' desktop/build.gradle.kts | head -1)
           src=$(ls desktop/build/appimage/*.AppImage | head -1)
-          out="Pucupucu-Music-$v-linux-x86_64.AppImage"
+          out="Pucupucu-Music-linux-x86_64.AppImage"
           cp "$src" "$out"
           gh release upload "$tag" "$out" --clobber -R "$GITHUB_REPOSITORY"
       - uses: actions/upload-artifact@v4
@@ -85,7 +85,7 @@ jobs:
           tag="${{ github.event.inputs.tag }}"; [ -z "$tag" ] && tag="${GITHUB_REF_NAME}"
           v=$(sed -n 's/.*packageVersion = "\(.*\)".*/\1/p' desktop/build.gradle.kts | head -1)
           src=$(ls desktop/build/compose/binaries/main/msi/*.msi | head -1)
-          out="Pucupucu-Music-$v-windows-x64.msi"
+          out="Pucupucu-Music-windows-x64.msi"
           cp "$src" "$out"
           gh release upload "$tag" "$out" --clobber -R "$GITHUB_REPOSITORY"
       - uses: actions/upload-artifact@v4
@@ -127,7 +127,7 @@ jobs:
           tag="${{ github.event.inputs.tag }}"; [ -z "$tag" ] && tag="${GITHUB_REF_NAME}"
           v=$(sed -n 's/.*packageVersion = "\(.*\)".*/\1/p' desktop/build.gradle.kts | head -1)
           src=$(ls desktop/build/compose/binaries/main/dmg/*.dmg | head -1)
-          out="Pucupucu-Music-$v-macos-arm64.dmg"
+          out="Pucupucu-Music-macos-arm64.dmg"
           cp "$src" "$out"
           gh release upload "$tag" "$out" --clobber -R "$GITHUB_REPOSITORY"
       - uses: actions/upload-artifact@v4
