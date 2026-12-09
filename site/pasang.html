@@ -109,28 +109,16 @@ footer a{color:#bcd4ac}
   <!-- ===================== LINUX ===================== -->
   <section class="os" id="linux">
     <h2><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 1 5 5c0 2-1 3-1 5l3 7H5l3-7c0-2-1-3-1-5a5 5 0 0 1 5-5z"/></svg>Linux</h2>
-    <p class="meta">x86-64 · AppImage · butuh mpv &amp; ffmpeg</p>
+    <p class="meta">x86-64 · AppImage · mpv &amp; ffmpeg sudah di dalamnya</p>
     <a class="dlbtn" href="https://github.com/ky-Mind/pucupucu-music/releases/latest/download/Pucupucu-Music-linux-x86_64.AppImage"><svg viewBox="0 0 24 24"><path d="M12 3v12l4-4 1.4 1.4L12 18.8 6.6 12.4 8 11l4 4V3zM4 20h16v-2H4z"/></svg>Unduh AppImage</a>
+    <div class="note"><b>Tidak perlu memasang apa pun.</b> AppImage ini sudah membawa mpv dan ffmpeg-nya sendiri — jangan jalankan <code class="inl">apt install mpv</code> (nanti malah muncul ikon "mpv Media Player" yang tidak kamu butuhkan).</div>
     <ol class="steps">
-      <li><b>Pasang mpv &amp; ffmpeg</b> (sekali saja — buat memutar lagu). Salin, tempel di terminal:
-        <div class="cmd" data-copy="sudo apt install -y mpv ffmpeg"><button class="copy">Salin</button>sudo apt install -y mpv ffmpeg</div>
-        <div class="note">Bukan Ubuntu/Debian? Fedora: <code class="inl">sudo dnf install mpv ffmpeg</code> · Arch: <code class="inl">sudo pacman -S mpv ffmpeg</code></div>
-      </li>
-      <li><b>Beri izin jalan</b> ke file-nya:
-        <div class="cmd" data-copy="chmod +x ~/Downloads/Pucupucu-Music-linux-x86_64.AppImage"><button class="copy">Salin</button>chmod +x ~/Downloads/Pucupucu-Music-linux-x86_64.AppImage</div>
-      </li>
-      <li><b>Jalankan.</b> Klik dua kali file-nya di Berkas, atau lewat terminal:
-        <div class="cmd" data-copy="~/Downloads/Pucupucu-Music-linux-x86_64.AppImage"><button class="copy">Salin</button>~/Downloads/Pucupucu-Music-linux-x86_64.AppImage</div>
-      </li>
-    </ol>
-    <div class="icon-fix">
-      <h3><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Biar ada ikon &amp; masuk menu aplikasi</h3>
-      AppImage tidak "terpasang" seperti biasa, jadi ikonnya tidak otomatis masuk menu. Jalankan sekali perintah ini: ia memindah app ke <code class="inl">~/Apps</code>, mengambil ikonnya, dan membuat entri menu. Setelah itu "Pucupucu Music" muncul di daftar aplikasi dengan ikonnya.
-      <div class="cmd" data-copy='mkdir -p ~/Apps ~/.local/share/applications ~/.local/share/icons
-mv -f ~/Downloads/Pucupucu-Music-linux-x86_64.AppImage ~/Apps/
+      <li><b>Pasang ke menu — satu perintah.</b> Salin, tempel di terminal. Perintah ini memberi izin jalan, memindah app ke <code class="inl">~/Apps</code>, mengambil ikonnya, dan membuat entri menu:
+        <div class="cmd" data-copy='mkdir -p ~/Apps ~/.local/share/applications ~/.local/share/icons
+mv -f ~/Downloads/Pucupucu-Music-linux-x86_64.AppImage ~/Apps/ 2>/dev/null
 chmod +x ~/Apps/Pucupucu-Music-linux-x86_64.AppImage
-cd /tmp &amp;&amp; rm -rf squashfs-root &amp;&amp; ~/Apps/Pucupucu-Music-linux-x86_64.AppImage --appimage-extract >/dev/null 2>&amp;1
-cp "$(find /tmp/squashfs-root -maxdepth 2 -name "*.png" | head -1)" ~/.local/share/icons/pucupucu-music.png
+cd /tmp &amp;&amp; rm -rf squashfs-root &amp;&amp; ~/Apps/Pucupucu-Music-linux-x86_64.AppImage --appimage-extract spotifry.png >/dev/null 2>&amp;1
+cp /tmp/squashfs-root/spotifry.png ~/.local/share/icons/pucupucu-music.png
 cat > ~/.local/share/applications/pucupucu-music.desktop <<EOF
 [Desktop Entry]
 Type=Application
@@ -141,11 +129,11 @@ Categories=AudioVideo;Audio;Player;
 StartupWMClass=com-spotifry-desktop-MainKt
 Terminal=false
 EOF
-update-desktop-database ~/.local/share/applications 2>/dev/null; echo "Selesai — cari Pucupucu Music di menu aplikasi"'><button class="copy">Salin</button>mkdir -p ~/Apps ~/.local/share/applications ~/.local/share/icons
-mv -f ~/Downloads/Pucupucu-Music-linux-x86_64.AppImage ~/Apps/
+update-desktop-database ~/.local/share/applications 2>/dev/null; gtk-update-icon-cache -f ~/.local/share/icons 2>/dev/null; echo "Selesai — cari Pucupucu Music di menu aplikasi"'><button class="copy">Salin</button>mkdir -p ~/Apps ~/.local/share/applications ~/.local/share/icons
+mv -f ~/Downloads/Pucupucu-Music-linux-x86_64.AppImage ~/Apps/ 2>/dev/null
 chmod +x ~/Apps/Pucupucu-Music-linux-x86_64.AppImage
-cd /tmp &amp;&amp; rm -rf squashfs-root &amp;&amp; ~/Apps/Pucupucu-Music-linux-x86_64.AppImage --appimage-extract >/dev/null 2>&amp;1
-cp "$(find /tmp/squashfs-root -maxdepth 2 -name "*.png" | head -1)" ~/.local/share/icons/pucupucu-music.png
+cd /tmp &amp;&amp; rm -rf squashfs-root &amp;&amp; ~/Apps/Pucupucu-Music-linux-x86_64.AppImage --appimage-extract spotifry.png >/dev/null 2>&amp;1
+cp /tmp/squashfs-root/spotifry.png ~/.local/share/icons/pucupucu-music.png
 cat > ~/.local/share/applications/pucupucu-music.desktop &lt;&lt;EOF
 [Desktop Entry]
 Type=Application
@@ -156,11 +144,12 @@ Categories=AudioVideo;Audio;Player;
 StartupWMClass=com-spotifry-desktop-MainKt
 Terminal=false
 EOF
-update-desktop-database ~/.local/share/applications 2>/dev/null; echo "Selesai — cari Pucupucu Music di menu aplikasi"</div>
-      <div class="note"><b>Catatan:</b> perintah ini memakai file di <code class="inl">~/Downloads</code>. Kalau file-mu sudah di <code class="inl">~/Apps</code>, baris <code class="inl">mv</code>-nya akan dilewati — tidak masalah.</div>
-      <h3 style="margin-top:16px"><svg viewBox="0 0 24 24"><path d="M12 3v7M12 10l3-3M12 10 9 7M5 21h14"/></svg>Taruh di dock (bar kiri) biar gampang dibuka</h3>
-      Setelah langkah di atas, <b>tutup dulu aplikasi kalau sedang terbuka, lalu buka lagi dari menu</b> — ini penting supaya ikonnya menempel ke jendelanya. Buka laci aplikasi (tekan <b>Super/Windows</b> atau tombol kisi di dock), cari <b>Pucupucu Music</b> (sekarang ada ikonnya). <b>Klik kanan</b> ikonnya → <b>Add to Favorites</b> (atau "Tambahkan ke Favorit"). Ikonnya langsung nempel di dock kiri — tinggal klik kapan saja.
-    </div>
+update-desktop-database ~/.local/share/applications 2>/dev/null; gtk-update-icon-cache -f ~/.local/share/icons 2>/dev/null; echo "Selesai — cari Pucupucu Music di menu aplikasi"</div>
+      </li>
+      <li><b>Buka dari menu.</b> Tekan <b>Super/Windows</b>, ketik "Pucupucu" → ikon hijau muncul, langsung bisa memutar lagu. (Kalau appnya sempat terbuka sebelumnya, tutup dulu lalu buka dari menu supaya ikonnya menempel.)</li>
+      <li><b>Taruh di dock.</b> Saat app jalan, <b>klik kanan ikonnya di dock kiri → Add to Favorites</b> — nempel permanen di bar kiri.</li>
+    </ol>
+    <div class="note">Mau cepat tanpa pasang ke menu? Beri izin jalan lalu klik dua kali file-nya di Berkas: <code class="inl">chmod +x ~/Downloads/Pucupucu-Music-linux-x86_64.AppImage</code></div>
   </section>
 
   <!-- ===================== WINDOWS ===================== -->
