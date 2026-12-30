@@ -26,15 +26,6 @@
   <img src="site/img/demo.gif" width="260" alt="Demo: berpindah layar di Pucupucu Music">
 </p>
 
-<p align="center">
-  <img src="site/img/search.webp" width="188" alt="Pencarian">
-  <img src="site/img/nowplaying.webp" width="188" alt="Sedang diputar">
-  <img src="site/img/lyrics.webp" width="188" alt="Lirik">
-  <img src="site/img/equalizer.webp" width="188" alt="Equalizer">
-</p>
-
-<sub align="center">Nama dan isi di tangkapan layar hanya contoh.</sub>
-
 ## Fitur utama
 
 - **Cari & putar** — lagu, klip, album, artis, dan playlist dari YouTube. Hasil teratas disiapkan sambil kamu mengetik, jadi sekali ketuk lagu langsung main.
